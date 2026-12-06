@@ -1,0 +1,8 @@
+1:"$Sreact.fragment"
+2:I[69166,["8298","static/chunks/170388d6-a12c0fa6bd726b51.js","2081","static/chunks/2081-1fc2ac4e2c272618.js","2588","static/chunks/2588-762422c4ee2aa87d.js","7716","static/chunks/7716-b753eec2b8e68c5f.js","5232","static/chunks/app/svg-studio/page-779d373a0c269293.js"],"SVGStudio"]
+3:I[19707,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+:HL["/_next/static/css/60981b9f8308c1db.css","style"]
+:HL["/_next/static/css/c2e71a59b739339c.css","style"]
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/60981b9f8308c1db.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/c2e71a59b739339c.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KlP6ZRVHy6W68CHqtmNWV"}
+5:null

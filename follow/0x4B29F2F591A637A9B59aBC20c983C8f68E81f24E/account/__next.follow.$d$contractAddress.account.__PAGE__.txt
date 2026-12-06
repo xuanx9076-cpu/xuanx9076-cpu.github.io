@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[36090,["7840","static/chunks/7840-2d09dc35ecaa9e83.js","3957","static/chunks/app/follow/%5BcontractAddress%5D/account/page-c87186a6c3b0e832.js"],"FollowDetailRedirect"]
+3:I[19707,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"address":"0x4B29F2F591A637A9B59aBC20c983C8f68E81f24E","following":true}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KlP6ZRVHy6W68CHqtmNWV"}
+5:null

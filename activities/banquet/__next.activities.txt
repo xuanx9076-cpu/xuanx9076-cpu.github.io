@@ -1,0 +1,7 @@
+1:"$Sreact.fragment"
+2:I[65426,[],""]
+3:I[10715,["7840","static/chunks/7840-2d09dc35ecaa9e83.js","1734","static/chunks/1734-0357f103fc8a09ff.js","2038","static/chunks/2038-7ce469ec583ade64.js","2588","static/chunks/2588-762422c4ee2aa87d.js","3784","static/chunks/3784-961c6d79e45a55b6.js","7168","static/chunks/7168-ead0065dc50f94cb.js","8557","static/chunks/app/activities/template-c29ce0d99b132894.js"],"ActivityNavigation"]
+4:I[12064,[],""]
+:HL["/_next/static/css/c2e71a59b739339c.css","style"]
+5:[]
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/c2e71a59b739339c.css","precedence":"next"}]],["$","$L2",null,{"parallelRouterKey":"children","template":[["$","$L3",null,{}],["$","$L4",null,{}]],"templateStyles":[],"templateScripts":[]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W5","buildId":"KlP6ZRVHy6W68CHqtmNWV"}

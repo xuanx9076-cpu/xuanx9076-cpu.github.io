@@ -1,0 +1,109 @@
+{
+  "note": "Official platform assets used only to identify their respective platforms, networks, and tokens. Trust Wallet token icons are linked by the official Uniswap default token list. Assets are unmodified; trademarks remain with their respective owners. No live prices or balances are included.",
+  "metadataSources": [
+    "https://github.com/pancakeswap/token-list/blob/main/lists/pancakeswap-extended.json",
+    "https://github.com/Uniswap/default-token-list/blob/main/src/tokens/mainnet.json",
+    "https://github.com/Uniswap/default-token-list/blob/main/src/tokens/base.json",
+    "https://app.ondo.finance/assets/intcon"
+  ],
+  "assets": [
+    {
+      "path": "/spot/tokens/bnb.png",
+      "source": "https://raw.githubusercontent.com/Uniswap/interface/main/packages/ui/src/assets/logos/png/bnb-logo.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "8811564e1f6dff0feb319f637dfc944bb3b2da16f8a9d2615f0d3510744ec9cd",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/tokens/cake.png",
+      "source": "https://raw.githubusercontent.com/pancakeswap/token-list/main/lists/images/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "1899010a096bff4dc2316639a20e08eecc42390ceb6667a433c89ac48c0e6d60",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/tokens/eth.png",
+      "source": "https://raw.githubusercontent.com/Uniswap/interface/main/packages/ui/src/assets/logos/png/eth-logo.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "53d89ab98977f46dde300a6a73e9368985c3ae62c39d98dde8bf99aba82c37d9",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/tokens/usdc.png",
+      "source": "https://raw.githubusercontent.com/Uniswap/interface/main/packages/ui/src/assets/logos/png/usdc-logo.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "b267694d937d6f8db2d0fb0151a9baa0d327093cab380da37d9cb9e3ec104e30",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/tokens/usdt.png",
+      "source": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "1c2ecfc8c08a821a4839f2ae0df1d8796a8df233939b537b4e26514fa4f91196",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/tokens/wbtc.png",
+      "source": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599/logo.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "488ed9e5d7ca087193df45676173c580b2fb8b9fd40ab90619f910029cc1ae28",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/platforms/pancake.png",
+      "source": "https://raw.githubusercontent.com/pancakeswap/token-list/main/lists/images/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "1899010a096bff4dc2316639a20e08eecc42390ceb6667a433c89ac48c0e6d60",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/platforms/uniswap.png",
+      "source": "https://raw.githubusercontent.com/Uniswap/interface/main/packages/ui/src/assets/logos/png/uniswap-logo.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "e98a7579d7d40336717ccfd45aab54ad5521e7a2857c195d9c9162dace00ab76",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/platforms/ondo.svg",
+      "source": "https://ondo.finance/icon.svg?8db0fc230e9baadd",
+      "retrievedAt": "2026-09-08",
+      "sha256": "aee4dfdd0bd7a132576c9210c43c2d94270543815ab2240ee68cf68a39630a56",
+      "contentType": "image/svg+xml"
+    },
+    {
+      "path": "/spot/networks/base.png",
+      "source": "https://raw.githubusercontent.com/Uniswap/interface/main/packages/ui/src/assets/logos/png/base-logo.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "07e8e2ed55b5c578a73058868c5b0d2c72fe599c2cc59bac4582129620956fa5",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/assets/intcon.png",
+      "source": "https://cdn.ondo.finance/tokens/logos/intcon_160x160.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "eeebd58ff9e52eb99095b1ffc08ce636fa84a10660c85d23f5993bbcc2234672",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/assets/nvdaon.png",
+      "source": "https://cdn.ondo.finance/tokens/logos/nvdaon_160x160.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "e54227adbec6c9e112dca2684893d03068c2dbcd292545a3f46e0345d0041027",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/assets/aaplon.png",
+      "source": "https://cdn.ondo.finance/tokens/logos/aaplon_160x160.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "916ecedbb00d88220132678f34e8af02135f1905259a9b12e80677ddd4a6e3ea",
+      "contentType": "image/png"
+    },
+    {
+      "path": "/spot/assets/tslaon.png",
+      "source": "https://cdn.ondo.finance/tokens/logos/tslaon_160x160.png",
+      "retrievedAt": "2026-09-08",
+      "sha256": "558445d6e83a2dd0bdb44d44a7b484fe7a9b636c0de5f6cc64b88699c01dcdc1",
+      "contentType": "image/png"
+    }
+  ]
+}

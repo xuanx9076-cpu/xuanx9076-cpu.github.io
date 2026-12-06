@@ -1,0 +1,115 @@
+/* Shared floating section navigation on mobile product pages. */
+@media (max-width: 920px) {
+  .app-mobile-nav {
+    --dock-pad: 5px;
+    --dock-gap: 4px;
+    --dock-index: 0;
+    --dock-items: 3;
+    --dock-tint: rgb(16 20 19 / 27%);
+    --dock-filter: blur(2px) saturate(133%) brightness(.81);
+    --dock-edge: rgb(0 0 0 / 32%);
+    --dock-light: rgb(235 246 240 / 18%);
+    --dock-rim: rgb(171 205 191 / 8%);
+    --dock-depth: rgb(0 0 0 / 30%);
+    --lens-face: rgb(188 216 190 / 7%);
+    --lens-light: rgb(241 253 244 / 32%);
+    --lens-side: rgb(159 207 184 / 19%);
+    --lens-depth: rgb(0 0 0 / 37%);
+    --dock-legibility: rgb(0 0 0 / 55%);
+    width: min(404px, calc(100vw - 24px));
+    left: max(12px, calc((100vw - 404px) / 2));
+    right: auto;
+    margin-inline: 0;
+    padding: var(--dock-pad);
+    gap: var(--dock-gap);
+    border-radius: 999px;
+    corner-shape: round;
+    border-color: var(--dock-edge);
+    background: var(--trade-panel);
+    box-shadow: inset 0 1px 1px var(--dock-light), inset 1px 0 2px var(--dock-rim),
+      inset 0 -1px 1px var(--dock-depth), 0 3px 10px -4px var(--dock-depth);
+  }
+  :root[data-theme="light"] .app-mobile-nav {
+    --dock-tint: rgb(255 255 255 / 20%);
+    --dock-filter: blur(2px) saturate(145%) brightness(1.04);
+    --dock-edge: rgb(37 56 47 / 16%);
+    --dock-light: rgb(255 255 255 / 93%);
+    --dock-rim: rgb(239 253 248 / 64%);
+    --dock-depth: rgb(46 63 51 / 16%);
+    --lens-face: rgb(199 226 192 / 12%);
+    --lens-light: rgb(255 255 255 / 92%);
+    --lens-side: rgb(155 204 187 / 43%);
+    --lens-depth: rgb(49 78 59 / 21%);
+    --dock-legibility: rgb(255 255 255 / 88%);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .app-mobile-nav {
+      background: var(--dock-tint);
+      -webkit-backdrop-filter: var(--dock-filter);
+      backdrop-filter: var(--dock-filter) var(--dock-refraction,);
+    }
+  }
+  .app-mobile-nav:has(> a:nth-of-type(4)) { --dock-items: 4; }
+  .app-mobile-nav:has(a:nth-of-type(2).is-active) { --dock-index: 1; }
+  .app-mobile-nav:has(a:nth-of-type(3).is-active) { --dock-index: 2; }
+  .app-mobile-nav:has(a:nth-of-type(4).is-active) { --dock-index: 3; }
+  .app-mobile-nav::before {
+    content: "";
+    position: absolute;
+    inset: var(--dock-pad) auto var(--dock-pad) var(--dock-pad);
+    width: calc((100% - 2 * var(--dock-pad) - (var(--dock-items) - 1) * var(--dock-gap)) / var(--dock-items));
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--lens-face);
+    box-shadow: inset 1px 1px 1px var(--lens-light), inset -1px 0 1px var(--lens-side),
+      inset 0 -1px 1px var(--lens-depth), 0 1px 3px var(--dock-depth);
+    translate: calc(var(--dock-index) * (100% + var(--dock-gap))) 0;
+    scale: 1;
+    transition: scale 190ms cubic-bezier(.2,.85,.25,1.08), translate 290ms cubic-bezier(.2,.87,.25,1.06), box-shadow 150ms ease;
+  }
+  .app-mobile-nav[data-lens]::before {
+    translate: calc(var(--lens-x) - var(--dock-pad)) 0;
+  }
+  .app-mobile-nav[data-lens="held"]::before {
+    translate: calc(var(--lens-x) - var(--dock-pad)) 0;
+    scale: var(--lens-stretch,1.12) 1.19;
+    transition: scale 150ms ease-out, box-shadow 140ms ease;
+    box-shadow: inset 1.5px 1px 1px var(--lens-light), inset -1.5px -.5px 1px var(--lens-side),
+      inset 0 -1.5px 2px var(--lens-depth), 0 4px 7px -3px var(--lens-depth);
+  }
+  .app-mobile-nav a {
+    min-height: 56px;
+    font-size: 11px;
+    position: relative;
+    z-index: 1;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    color: var(--trade-text);
+    border-radius: 999px;
+    corner-shape: round;
+  }
+  .app-mobile-nav a span { text-shadow: 0 0 2px var(--dock-legibility), 0 1px 2px var(--dock-legibility); }
+  .app-mobile-nav a svg { width: 22px; height: 22px; filter: drop-shadow(0 0 1px var(--dock-legibility)); }
+  .app-mobile-nav a:is(.is-active,:active), .app-mobile-nav a.is-order.is-active {
+    background: transparent;
+    box-shadow: none;
+    color: color-mix(in srgb, var(--trade-brand-emphasis) 74%, var(--trade-text));
+  }
+  .app-mobile-nav[data-lens="held"] a.is-active:not([data-preview]) { color: var(--trade-text); }
+  .app-mobile-nav a[data-preview] { color: var(--trade-brand-emphasis); }
+  .app-mobile-nav a > :is(svg,span) {
+    transform: translateX(var(--optical-offset,0px)) scale(var(--optical-scale,1));
+    transition: transform 175ms ease-out;
+  }
+  .app-mobile-nav[data-lens="held"] a > :is(svg,span) { transition-duration: 55ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .app-mobile-nav::before, .app-mobile-nav a > :is(svg,span) { transition: none; }
+    .app-mobile-nav[data-lens="held"]::before { scale: 1; transition: none; }
+    .app-mobile-nav a > :is(svg,span) { transform: none; }
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    .app-mobile-nav { background: var(--trade-panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .app-mobile-nav::before { background: var(--trade-selected-surface); outline: 1px solid var(--trade-border); }
+  }
+}

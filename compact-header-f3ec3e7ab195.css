@@ -1,0 +1,42 @@
+
+/* Reserve space for all three actions before sizing the two menu labels. */
+@media (max-width: 420px) {
+  .topbar {
+    width: 100vw;
+    max-width: 100%;
+  }
+
+  .topbar > .topbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .topbar-left > .product-menu-control {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .topbar-left .product-menu-control > .product-switch {
+    max-width: 100%;
+    gap: 2px;
+    padding-inline: 2px;
+  }
+
+  .topbar-left .product-switch > strong,
+  .topbar-left .product-switch > svg {
+    flex: none;
+  }
+
+  .topbar-actions {
+    flex: none;
+    gap: 4px;
+  }
+
+  :root .topbar-actions :is(.wallet-button, .network-button, .more-button) {
+    width: clamp(32px, 9.4vw, 39px);
+    min-width: 0;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+  }
+}

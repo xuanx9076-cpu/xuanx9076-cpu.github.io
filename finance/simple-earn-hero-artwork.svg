@@ -1,0 +1,138 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="frame-near" x1="122" y1="164" x2="548" y2="346" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9DDE2" stop-opacity="0.42"/>
+      <stop offset="0.48" stop-color="#6B7078" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#22262C" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="frame-far" x1="184" y1="94" x2="572" y2="276" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7E848C" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#1E2228" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="coin-bottom-side" x1="178" y1="335" x2="392" y2="417" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#42474F"/>
+      <stop offset="0.36" stop-color="#15181D"/>
+      <stop offset="0.72" stop-color="#292D34"/>
+      <stop offset="1" stop-color="#0A0C0F"/>
+    </linearGradient>
+    <linearGradient id="coin-bottom-face" x1="188" y1="282" x2="388" y2="376" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E0E3E7"/>
+      <stop offset="0.16" stop-color="#8D929A"/>
+      <stop offset="0.38" stop-color="#343840"/>
+      <stop offset="0.62" stop-color="#70757D"/>
+      <stop offset="0.83" stop-color="#262A30"/>
+      <stop offset="1" stop-color="#111419"/>
+    </linearGradient>
+    <radialGradient id="coin-bottom-bevel" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(255 306) rotate(18) scale(143 66)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="0.46" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#080A0D" stop-opacity="0.44"/>
+    </radialGradient>
+
+    <linearGradient id="coin-middle-side" x1="326" y1="260" x2="482" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4A4F57"/>
+      <stop offset="0.52" stop-color="#171A1F"/>
+      <stop offset="1" stop-color="#090B0E"/>
+    </linearGradient>
+    <linearGradient id="coin-middle-face" x1="326" y1="225" x2="476" y2="299" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C7CBD1"/>
+      <stop offset="0.2" stop-color="#767B83"/>
+      <stop offset="0.48" stop-color="#30343B"/>
+      <stop offset="0.72" stop-color="#60656D"/>
+      <stop offset="1" stop-color="#16191E"/>
+    </linearGradient>
+    <radialGradient id="coin-middle-bevel" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(377 242) rotate(18) scale(99 46)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0.01"/>
+      <stop offset="1" stop-color="#090B0E" stop-opacity="0.38"/>
+    </radialGradient>
+
+    <linearGradient id="coin-top-side" x1="438" y1="188" x2="543" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#789F34"/>
+      <stop offset="0.5" stop-color="#334714"/>
+      <stop offset="1" stop-color="#111806"/>
+    </linearGradient>
+    <linearGradient id="coin-top-face" x1="442" y1="158" x2="539" y2="218" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4FFAE"/>
+      <stop offset="0.18" stop-color="#B9FF4F"/>
+      <stop offset="0.46" stop-color="#6D9328"/>
+      <stop offset="0.7" stop-color="#B2E94D"/>
+      <stop offset="1" stop-color="#30420F"/>
+    </linearGradient>
+    <radialGradient id="coin-top-bevel" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(474 174) rotate(20) scale(72 34)">
+      <stop stop-color="#F3FFD9" stop-opacity="0.42"/>
+      <stop offset="0.54" stop-color="#F3FFD9" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#203007" stop-opacity="0.42"/>
+    </radialGradient>
+
+    <linearGradient id="arrow-near" x1="260" y1="319" x2="466" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#82B52C" stop-opacity="0.22"/>
+      <stop offset="0.48" stop-color="#B9FF4F" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#D5FF87"/>
+    </linearGradient>
+    <linearGradient id="arrow-far" x1="344" y1="272" x2="548" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9FF4F" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#B9FF4F" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="126" y1="420" x2="514" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111419" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#5C626B" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#111419" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="soft-middle" x="-18%" y="-28%" width="136%" height="156%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0.75"/>
+    </filter>
+    <filter id="soft-far" x="-25%" y="-36%" width="150%" height="172%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.8"/>
+    </filter>
+    <filter id="arrow-soft" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="shadow-soft" x="-20%" y="-120%" width="140%" height="340%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <!-- Perspective structure is intentionally quiet and recedes behind the coins. -->
+  <path d="M125 160L518 252V410L125 318V160Z" stroke="url(#frame-near)" stroke-width="3" opacity="0.72"/>
+  <path d="M180 102L558 191V348L180 259V102Z" stroke="url(#frame-far)" stroke-width="3" filter="url(#soft-far)"/>
+
+  <!-- Two rising arrows: a soft rear trajectory and a clearer foreground trajectory. -->
+  <g opacity="0.56" filter="url(#arrow-soft)">
+    <path d="M350 276C389 249 411 216 447 193C485 169 512 151 548 118" stroke="url(#arrow-far)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M522 119H548V145" stroke="#B9FF4F" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M235 337C282 316 305 291 337 267C369 243 394 210 426 184" stroke="url(#arrow-near)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M405 185H426V206" stroke="#D0FF79" stroke-opacity="0.88" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <ellipse cx="313" cy="420" rx="206" ry="24" fill="url(#floor)" filter="url(#shadow-soft)"/>
+
+  <!-- Foreground coin: largest, crispest, and most materially detailed. -->
+  <g opacity="0.98">
+    <path d="M171 329V372C171 402 221 426 283 426C345 426 395 402 395 372V329H171Z" fill="url(#coin-bottom-side)"/>
+    <ellipse cx="283" cy="329" rx="112" ry="56" fill="url(#coin-bottom-face)"/>
+    <ellipse cx="283" cy="329" rx="100" ry="48" fill="url(#coin-bottom-bevel)"/>
+    <ellipse cx="283" cy="326" rx="61" ry="29" fill="#4A4F57" fill-opacity="0.34"/>
+    <ellipse cx="269" cy="312" rx="39" ry="13" fill="#F3F5F7" fill-opacity="0.08"/>
+    <path d="M268 342C280 346 296 346 308 341L316 334C299 339 280 339 263 333L268 342Z" fill="#111419" fill-opacity="0.28"/>
+  </g>
+
+  <!-- Mid-depth coin: smaller, lower contrast, slightly softened. -->
+  <g opacity="0.7" filter="url(#soft-middle)">
+    <path d="M322 259V290C322 312 356 330 399 330C442 330 476 312 476 290V259H322Z" fill="url(#coin-middle-side)"/>
+    <ellipse cx="399" cy="259" rx="77" ry="39" fill="url(#coin-middle-face)"/>
+    <ellipse cx="399" cy="259" rx="68" ry="33" fill="url(#coin-middle-bevel)"/>
+    <ellipse cx="399" cy="257" rx="39" ry="19" fill="#555B63" fill-opacity="0.3"/>
+    <ellipse cx="388" cy="247" rx="25" ry="8" fill="#F4F5F7" fill-opacity="0.06"/>
+  </g>
+
+  <!-- Far yield coin: smallest and softest; green is present but restrained. -->
+  <g opacity="0.48" filter="url(#soft-far)">
+    <path d="M437 189V211C437 227 461 240 491 240C521 240 545 227 545 211V189H437Z" fill="url(#coin-top-side)"/>
+    <ellipse cx="491" cy="189" rx="54" ry="28" fill="url(#coin-top-face)"/>
+    <ellipse cx="491" cy="189" rx="47" ry="23" fill="url(#coin-top-bevel)"/>
+    <ellipse cx="491" cy="188" rx="27" ry="13" fill="#8DB93B" fill-opacity="0.26"/>
+  </g>
+</svg>

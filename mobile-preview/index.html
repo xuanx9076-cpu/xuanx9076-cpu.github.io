@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>手机预览 · 390 × 844 · Fufuture</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: dark;
+        --preview-bg: #202127;
+        --preview-text: #e9ebf1;
+        --preview-link: #c0cdff;
+        --preview-control: #2a2b32;
+        --preview-border: #454750;
+        --preview-frame: #0d0d11;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --preview-bg: #eef1f6;
+        --preview-text: #101828;
+        --preview-link: #0047ff;
+        --preview-control: #ffffff;
+        --preview-border: #cbd3df;
+        --preview-frame: #f4f6fb;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        min-width: 422px;
+        background: var(--preview-bg);
+        color: var(--preview-text);
+        font: 13px/20px system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        width: 390px;
+        margin: 0 auto 12px;
+      }
+      .preview-actions { display: flex; align-items: center; gap: 10px; }
+      a { color: var(--preview-link); text-underline-offset: 3px; }
+      button {
+        min-height: 28px;
+        border: 1px solid var(--preview-border);
+        border-radius: 7px;
+        background: var(--preview-control);
+        color: var(--preview-text);
+        padding: 0 9px;
+        font: inherit;
+        cursor: pointer;
+      }
+      iframe {
+        display: block;
+        width: 390px;
+        height: 844px;
+        margin: 0 auto;
+        border: 0;
+        background: var(--preview-frame);
+        outline: 1px solid var(--preview-border);
+      }
+    </style>
+  <link rel="stylesheet" href="/mobile-dock-glass-7303c1754cfe.css"><script defer src="/scripts/mobile-dock-gesture-6a1bad11ff98.js"></script><link rel="stylesheet" href="/compact-header-f3ec3e7ab195.css"></head>
+  <body>
+    <header>
+      <span>手机预览 · 390 × 844</span>
+      <span class="preview-actions"><button id="preview-theme" type="button">切换亮色</button><a href="/" id="desktop-preview-link">桌面预览</a></span>
+    </header>
+    <iframe id="preview-frame" title="Fufuture 交易页面，390 × 844 手机尺寸"></iframe>
+    <script>
+      (function () {
+        var key = "fufuture-theme";
+        var params = new URLSearchParams(location.search);
+        var requested = params.get("theme");
+        var saved = localStorage.getItem(key);
+        var theme = requested === "light" || requested === "dark" ? requested : saved === "light" || saved === "dark" ? saved : "dark";
+        var frame = document.getElementById("preview-frame");
+        var button = document.getElementById("preview-theme");
+        var desktopLink = document.getElementById("desktop-preview-link");
+
+        function apply(nextTheme, reloadFrame) {
+          theme = nextTheme;
+          document.documentElement.dataset.theme = theme;
+          localStorage.setItem(key, theme);
+          button.textContent = theme === "dark" ? "切换亮色" : "切换暗色";
+          desktopLink.href = "/?theme=" + theme;
+          params.set("theme", theme);
+          history.replaceState(null, "", location.pathname + "?" + params.toString());
+          if (reloadFrame) frame.src = "/?theme=" + theme;
+        }
+
+        button.addEventListener("click", function () { apply(theme === "dark" ? "light" : "dark", true); });
+        window.addEventListener("storage", function (event) {
+          if (event.key === key && (event.newValue === "light" || event.newValue === "dark")) apply(event.newValue, false);
+        });
+        apply(theme, true);
+      })();
+    </script>
+  </body>
+</html>
