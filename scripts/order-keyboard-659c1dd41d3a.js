@@ -7,6 +7,21 @@
   let restingHeight = height();
   let width = innerWidth;
   let frame = 0;
+  let anchor = null;
+  let keyboardOpen = false;
+
+  function rememberPosition(event) {
+    if (!mobile.matches || keyboardOpen || !event.target.matches?.('#order input[inputmode="decimal"]')) return;
+    if (event.type === 'focusin' && anchor?.input === event.target) return;
+    let container = document.scrollingElement;
+    for (let el = event.target.parentElement; el && el !== document.body; el = el.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1) {
+        container = el;
+        break;
+      }
+    }
+    anchor = {input: event.target, container, position: container.scrollTop};
+  }
 
   function update() {
     frame = 0;
@@ -16,16 +31,30 @@
     if (width !== innerWidth) {
       width = innerWidth;
       restingHeight = height();
+      keyboardOpen = false;
+      anchor = null;
+    }
+    if (keyboardOpen && restingHeight - height() <= 100) {
+      if (anchor && anchor.input.isConnected && (!location.hash || location.hash === '#order')) {
+        const section = anchor.input.closest('#order');
+        const header = section.closest('.trade-app')?.querySelector('.market-strip-summary');
+        const entry = anchor.container.scrollTop + section.getBoundingClientRect().top -
+          (header?.getBoundingClientRect().bottom ?? 0);
+        anchor.container.scrollTo({top: Math.max(anchor.position, entry), behavior: 'instant'});
+      }
+      keyboardOpen = false;
+      anchor = null;
     }
     if (!editing) {
       root.removeAttribute('data-order-keyboard');
-      restingHeight = height();
+      if (!keyboardOpen) restingHeight = height();
       return;
     }
     if (viewport && Math.abs(viewport.scale - 1) > 0.02) return;
     const open = restingHeight - height() > 100;
     root.toggleAttribute('data-order-keyboard', open);
     if (!open) return;
+    keyboardOpen = true;
 
     const top = viewport?.offsetTop ?? 0;
     const bottom = top + height() - 12;
@@ -50,6 +79,8 @@
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
   }
+  document.addEventListener('pointerdown', rememberPosition, true);
+  document.addEventListener('focusin', rememberPosition);
   document.addEventListener('focusin', schedule);
   document.addEventListener('focusout', schedule);
   window.addEventListener('resize', schedule);
