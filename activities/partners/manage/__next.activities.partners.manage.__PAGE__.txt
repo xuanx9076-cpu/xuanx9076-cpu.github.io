@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-2:I[86915,["8298","static/chunks/170388d6-a12c0fa6bd726b51.js","7840","static/chunks/7840-2d09dc35ecaa9e83.js","2081","static/chunks/2081-1fc2ac4e2c272618.js","5068","static/chunks/5068-4e84636d508c1663.js","2588","static/chunks/2588-762422c4ee2aa87d.js","2284","static/chunks/2284-bc9abd42fd612f73.js","2035","static/chunks/2035-c3e3299aef8327d3.js","1330","static/chunks/1330-071933fc8d8b97c1.js","6074","static/chunks/app/activities/partners/manage/page-dbe869b899b33b5a.js"],"PartnerManagementPage"]
+2:I[86915,["8298","static/chunks/170388d6-a12c0fa6bd726b51.js","7840","static/chunks/7840-2d09dc35ecaa9e83.js","2081","static/chunks/2081-1fc2ac4e2c272618.js","5068","static/chunks/5068-4e84636d508c1663.js","2588","static/chunks/2588-762422c4ee2aa87d.js","2284","static/chunks/2284-8a1f3bee95f58470.js","2035","static/chunks/2035-f6bf6efdeb8e2b8a.js","1330","static/chunks/1330-071933fc8d8b97c1.js","6074","static/chunks/app/activities/partners/manage/page-70d41a486d0c15ba.js"],"PartnerManagementPage"]
 3:I[19707,[],"OutletBoundary"]
 4:"$Sreact.suspense"
 :HL["/_next/static/css/d83532c7bbedc0cc.css","style"]
 :HL["/_next/static/css/3d66bc7edc1f02fd.css","style"]
-:HL["/_next/static/css/c43b1be999c326d9.css","style"]
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/d83532c7bbedc0cc.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/3d66bc7edc1f02fd.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/c43b1be999c326d9.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KlP6ZRVHy6W68CHqtmNWV"}
+:HL["/_next/static/css/899f97a70b6ecbf5.css","style"]
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/d83532c7bbedc0cc.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/3d66bc7edc1f02fd.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/899f97a70b6ecbf5.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KlP6ZRVHy6W68CHqtmNWV"}
 5:null
