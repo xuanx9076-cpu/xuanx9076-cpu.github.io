@@ -1,0 +1,16 @@
+/* Keep the order controls above the navigation on a folded phone. */
+@media (max-width: 320px) {
+  body:has(.trade-app) { min-width: 280px; }
+
+  .trade-app .order-panel { padding-block-start: 8px; }
+  .order-panel .order-mode { margin-top: 6px; }
+  .order-panel .order-heading-row { min-height: 38px; }
+  .order-panel .order-available { margin-top: 6px; }
+  .order-panel .field-group { gap: 4px; margin-top: 6px; }
+  .order-panel .input-shell,
+  .order-panel .input-shell input { min-height: 44px; }
+  .order-panel .ratio-control,
+  .order-panel .direction-actions { margin-top: 6px; }
+  .order-panel .ratio-track,
+  .order-panel .ratio-control input { height: 34px; }
+}
