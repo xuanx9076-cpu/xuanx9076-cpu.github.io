@@ -2,8 +2,8 @@
 2:I[90200,["8298","static/chunks/170388d6-a12c0fa6bd726b51.js","7840","static/chunks/7840-2d09dc35ecaa9e83.js","2081","static/chunks/2081-1fc2ac4e2c272618.js","1734","static/chunks/1734-0357f103fc8a09ff.js","4388","static/chunks/4388-3f0518588954767b.js","320","static/chunks/320-f2294b8c51a85279.js","8564","static/chunks/8564-10258127244a2542.js","2588","static/chunks/2588-762422c4ee2aa87d.js","2284","static/chunks/2284-bc9abd42fd612f73.js","3784","static/chunks/3784-961c6d79e45a55b6.js","5495","static/chunks/5495-bc0779fa896331ba.js","3217","static/chunks/app/liquidity/page-d3c37951893acc4a.js"],"LiquidityPool"]
 3:I[19707,[],"OutletBoundary"]
 4:"$Sreact.suspense"
-:HL["/_next/static/css/508b9d6fa899d905.css","style"]
+:HL["/_next/static/css/d817770f4e01cd76.css","style"]
 :HL["/_next/static/css/d83532c7bbedc0cc.css","style"]
 :HL["/_next/static/css/4cf98c796a84b844.css","style"]
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/508b9d6fa899d905.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/d83532c7bbedc0cc.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/4cf98c796a84b844.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KlP6ZRVHy6W68CHqtmNWV"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/d817770f4e01cd76.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/d83532c7bbedc0cc.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/4cf98c796a84b844.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KlP6ZRVHy6W68CHqtmNWV"}
 5:null
