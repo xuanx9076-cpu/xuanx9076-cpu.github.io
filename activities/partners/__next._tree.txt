@@ -1,8 +1,8 @@
 :HL["/_next/static/css/1b1405733c971df5.css","style"]
 :HL["/_next/static/css/07e9dea62f30c451.css","style"]
 :HL["/_next/static/css/3fc1a6d6a5cc23f1.css","style"]
-:HL["/_next/static/css/1251f3f11def6473.css","style"]
+:HL["/_next/static/css/ba983f94ed8c4c76.css","style"]
 :HL["/_next/static/css/d83532c7bbedc0cc.css","style"]
 :HL["/_next/static/css/3d66bc7edc1f02fd.css","style"]
-:HL["/_next/static/css/7f669b4c4c006968.css","style"]
+:HL["/_next/static/css/899f97a70b6ecbf5.css","style"]
 0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"activities","param":null,"prefetchHints":0,"slots":{"children":{"name":"partners","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"KlP6ZRVHy6W68CHqtmNWV"}
