@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-2:I[79371,["8298","static/chunks/170388d6-a12c0fa6bd726b51.js","7840","static/chunks/7840-2d09dc35ecaa9e83.js","2081","static/chunks/2081-1fc2ac4e2c272618.js","8958","static/chunks/8958-a4385c035268df1c.js","9789","static/chunks/9789-8f4f5fec6599776b.js","2588","static/chunks/2588-762422c4ee2aa87d.js","2284","static/chunks/2284-8a1f3bee95f58470.js","2035","static/chunks/2035-46b2d90421566562.js","6774","static/chunks/6774-f159f07e5fdc508f.js","1330","static/chunks/1330-071933fc8d8b97c1.js","9372","static/chunks/app/activities/partners/page-32208a2546d8a44f.js"],"PartnerPlanActivity"]
+2:I[79371,["8298","static/chunks/170388d6-a12c0fa6bd726b51.js","7840","static/chunks/7840-2d09dc35ecaa9e83.js","2081","static/chunks/2081-1fc2ac4e2c272618.js","8958","static/chunks/8958-a4385c035268df1c.js","9789","static/chunks/9789-8f4f5fec6599776b.js","2588","static/chunks/2588-762422c4ee2aa87d.js","2284","static/chunks/2284-8a1f3bee95f58470.js","2035","static/chunks/2035-46b2d90421566562.js","6774","static/chunks/6774-f159f07e5fdc508f.js","1330","static/chunks/1330-071933fc8d8b97c1.js","9372","static/chunks/app/activities/partners/page-893c1fded4619000.js"],"PartnerPlanActivity"]
 3:I[19707,[],"OutletBoundary"]
 4:"$Sreact.suspense"
 :HL["/_next/static/css/d83532c7bbedc0cc.css","style"]
