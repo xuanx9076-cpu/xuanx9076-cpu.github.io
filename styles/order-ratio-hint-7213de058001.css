@@ -1,0 +1,22 @@
+/* Reserve a line between the quantity field and the rail, even before a drag. */
+.ratio-control:has(> .ratio-track > input[aria-valuetext$="%"]) {
+  padding-block-start: 18px;
+}
+
+.ratio-track > .order-ratio-hint {
+  position: absolute;
+  bottom: 100%;
+  left: clamp(2ch, calc(var(--ratio-rail-inset) + (100% - 2 * var(--ratio-rail-inset)) * var(--order-ratio-fraction)), calc(100% - 2ch));
+  transform: translateX(-50%);
+  color: var(--trade-brand);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ratio-track:has(> input:enabled:is(:active, :focus-visible)) > .order-ratio-hint {
+  visibility: visible;
+}
