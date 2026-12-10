@@ -1,0 +1,18 @@
+.ratio-track > .order-ratio-hint {
+  position: absolute;
+  /* Anchor the label to the rail center, directly above the thumb. */
+  bottom: calc(50% + 10px);
+  left: clamp(2ch, calc(var(--ratio-rail-inset) + (100% - 2 * var(--ratio-rail-inset)) * var(--order-ratio-fraction)), calc(100% - 2ch));
+  transform: translateX(-50%);
+  color: var(--trade-brand);
+  font-size: 12px;
+  line-height: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ratio-track:has(> input:enabled:is(:active, :focus-visible)) > .order-ratio-hint {
+  visibility: visible;
+}
