@@ -1,0 +1,486 @@
+@font-face {
+  font-family:"IBM Plex Sans";
+  src:url("./fonts/ibm-plex-sans/semibold.ttf") format("truetype");
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+}
+:root {
+  --ui-font:Arial,"Hiragino Sans GB","PingFang SC","Helvetica Neue",sans-serif;
+  --number-font:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f4f5f1;color:#20271f;font:14px/1.45 var(--ui-font);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}button,a,input,select,textarea{font:inherit}button,select{cursor:pointer}button,a{touch-action:manipulation}button{border:0;background:#edf0e9;color:inherit;padding:8px 13px;border-radius:7px;font-weight:600}button:hover{filter:brightness(.96)}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:is([type=checkbox],[type=radio]):focus-visible{outline:2px solid #6e9a28;outline-offset:2px}header{height:68px;background:#17231c;color:#f5f8ec;display:flex;align-items:center;gap:50px;padding:0 max(4vw,20px)}.identity{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:750;letter-spacing:.04em}.identity small{font-size:10px;color:#b3bfae;letter-spacing:.14em}.emblem{display:block;width:30px;height:32px;background:linear-gradient(122deg,#c6fe61 0 44%,#89b246 44% 60%,#dbff9c 60%);clip-path:polygon(50% 0,100% 27%,89% 74%,50% 100%,11% 74%,0 27%)}nav{display:flex;height:100%;gap:30px}nav a{display:grid;place-items:center;color:#b3c0b1;text-decoration:none;position:relative;font-weight:650}nav a.on{color:#c6fe61}nav a.on:after{content:"";height:3px;background:#c6fe61;position:absolute;bottom:0;width:100%}.demo{margin-left:auto;padding:5px 10px;background:#29372c;border-radius:20px;color:#d7e9c6;font-size:12px;white-space:nowrap}.demo i,.legend i{display:inline-block;background:#b5df68;border-radius:50%;width:6px;height:6px;vertical-align:middle}main,footer{max-width:1570px;margin:auto;padding:26px max(3vw,16px)}.heading,.cardhead,.row,.tabrow,.market,.symbol,.controls,.switch{display:flex;align-items:center}.heading,.cardhead,.row{justify-content:space-between;gap:10px}.heading{margin:2px 0 20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.5vw,36px);letter-spacing:-.045em}h2{font-size:17px}h3{font-size:15px}small,.muted,label{color:#687267;font-size:12px}small{display:block}.switch{border-radius:8px;background:#e7ebe2;padding:3px;gap:2px}.switch button{background:transparent;color:#687267;font-size:13px}.switch button.on{background:#fff;color:#27391c;box-shadow:0 1px 4px #26392018}.market,.card{background:white;border:1px solid #dce2d7;border-radius:12px}.market{padding:17px 23px;gap:clamp(20px,5vw,80px);margin-bottom:14px}.market strong{font-size:25px;letter-spacing:-.04em}.market b{font-size:16px}.symbol{gap:11px}.coin{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:bold 21px Georgia;color:#685224;border:1px solid #dfcf9c;background:linear-gradient(130deg,#fbf6db,#e7d494)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,28%);gap:14px;align-items:stretch}.card{min-width:0;padding:18px 20px}.cardhead{margin-bottom:15px}.legend{display:flex;align-items:center;gap:5px;font:11px monospace;color:#7a8077}.legend i{background:#bd984d}.legend i:nth-of-type(2){margin-left:8px;background:#9385b6}.legend span{margin-left:10px}#chart{height:320px;margin:8px -6px 0}.ticket .switch,.controls{display:flex;gap:5px}.ticket .switch button,.controls>*{flex:1}.ticket .row,.assets .row{margin:11px 0}.tag{font-size:11px;color:#4a6435;background:#eff4e8;border-radius:5px;padding:3px 8px}.ticket label,.formlabel{display:block;margin:11px 0 5px}input:not([type=checkbox], [type=radio]),textarea,select{background:#fbfcfa;border:1px solid #d8dfd3;border-radius:6px;padding:9px;width:100%;min-width:0;color:#252e25}.long.on,.primary{background:#c6ef85;color:#283e19}.short.on{background:#f5d9d8;color:#8f4142}.submit{background:#254d37;color:#fff}.ticket .controls{margin-top:10px}.amount{font-size:27px;font-weight:700;letter-spacing:-.04em}.tabrow{gap:15px;border-bottom:1px solid #e2e6de;overflow:auto;white-space:nowrap}.tabrow button{border-radius:0;background:none;color:#70786b;padding:4px 0 10px}.tabrow button.on{border-bottom:2px solid #75963d;color:#21351e}.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:left;font-size:12px}th,td{padding:11px 9px;border-bottom:1px solid #e9ede5}th{font-weight:500;color:#70776c}.empty{text-align:center;color:#7d8779;padding:30px 10px}.up{color:#318054}.down{color:#b35556}footer{display:flex;justify-content:space-between;color:#75806f;font-size:11px;border-top:1px solid #dce2d7}.refhero{background:#263d2b;color:#f5f9ec;border-radius:14px;padding:32px;margin-bottom:16px}.refhero h1{margin:8px 0 14px}.refhero small{color:#c6ef85}.refgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.copy{display:flex;gap:8px;max-width:680px;margin-top:16px}.copy button{white-space:nowrap}.card p{margin:8px 0}.notice,#notice:not(:empty){background:#253828;color:#fff;padding:10px 18px;border-radius:8px}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:8}.adminform{max-width:590px}.adminform label{display:block;margin:10px 0}.adminform textarea{min-height:90px}input[type=checkbox]{width:auto}.adminform td input{min-width:65px}.adminform button{margin:8px 4px 4px 0}.error{color:#ae3e36}.stack{display:grid;gap:12px}.login{max-width:440px;margin:8vh auto}.login button{margin-top:14px}[hidden]{display:none!important}
+@media(max-width:780px){header{padding:0 15px;gap:22px;height:58px}.identity{font-size:16px;gap:7px}.emblem{width:22px;height:26px}nav{gap:18px}.market{flex-wrap:wrap;gap:12px 23px;padding:13px}.market .symbol{width:49%}.workspace{grid-template-columns:minmax(0,1fr)}.card{padding:15px}.heading{margin-bottom:13px}.switch button{padding:6px 9px}main{padding-top:16px}#chart{height:250px}.market b{font-size:14px}.market strong{font-size:22px}.refgrid{grid-template-columns:1fr}.refhero{padding:20px}.demo{font-size:10px}.ticket .controls button{min-height:39px}.tabrow{gap:12px}}
+details{margin-top:10px}summary{cursor:pointer;color:#526646;font-size:12px}details .controls{margin-top:6px}.cardhead:not(:first-child),.adminform h3{margin-top:18px}
+
+/* Editable fields show focus on their existing border. */
+:where(input:not([type=checkbox], [type=radio]), textarea, select) {
+  caret-color: var(--accent, #acd64b);
+  transition: border-color 1s cubic-bezier(.16, 1, .3, 1);
+}
+@media (hover: hover) {
+  :is(input:not([type=checkbox], [type=radio]), textarea, select):enabled:hover {
+    border-color: #b8b8b8;
+  }
+}
+:is(input:not([type=checkbox], [type=radio]), textarea, select):enabled:focus {
+  border-color: var(--accent, #acd64b);
+  outline: none;
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  :is(input:not([type=checkbox], [type=radio]), textarea, select):enabled:focus { border-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(input:not([type=checkbox], [type=radio]), textarea, select) { transition: none; }
+}
+
+#price, #earned, .assets .amount, .pool-balance strong, .pool-breakdown dd {
+  font-family:var(--number-font);
+  font-weight:600;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+
+/* Light palette from the green release, scoped to the operator console. */
+.admin-console {
+  --accent:#acd64b;
+  --page:#f9fafc;
+  --surface:#fff;
+  --control:#ececec;
+  --line:#ddd;
+  --ink:#0b0b0b;
+  --muted:#5c5c5c;
+  --selection:color-mix(in srgb,var(--accent) 24%,var(--control));
+  background:var(--page);
+  color:var(--ink);
+}
+.admin-console header {
+  background:var(--page);
+  color:var(--ink);
+  box-shadow:inset 0 -1px var(--line);
+}
+.admin-console :is(.identity small,small,label,.muted,th,.empty) {color:var(--muted)}
+.admin-console .demo {background:var(--selection);color:#45591c}
+.admin-console .card {background:var(--surface);border-color:var(--line)}
+.admin-console :is(td,th) {border-color:var(--line)}
+.admin-console button {background:var(--control);color:#232323}
+.admin-toolbar {display: flex; align-items: stretch; min-width: 0; margin-bottom: 14px; background: var(--page)}
+#navScroll {flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; border-bottom: 1px solid var(--line)}
+#navScroll::-webkit-scrollbar {display: none}
+#navScroll:is(.fade-left,.fade-right) {mask-image: linear-gradient(to right, var(--edge-start, black), black var(--fade-width,36px), black calc(100% - var(--fade-width,36px)), var(--edge-end, black))}
+#navScroll.fade-left {--edge-start: transparent}
+#navScroll.fade-right {--edge-end: transparent}
+#nav {position: relative; display: flex; width: max-content; gap: clamp(12px, 2vw, 28px); padding: 0 16px}
+#nav button {flex: none; min-height: 47px; padding: 0 2px; white-space: nowrap; background: transparent; border-radius: 0; color: var(--muted); font-weight: 400}
+#nav button[aria-selected=true] {color: var(--ink); font-weight: 700}
+#nav button:focus-visible {outline-offset: -3px}
+#nav::after {
+  content: ""; position: absolute; bottom: 0; left: 0; height: 2px;
+  width: var(--indicator-width, 0px); transform: translateX(var(--indicator-x, 0px));
+  border-radius: 999px; background: var(--accent); pointer-events: none;
+  transition: transform 280ms cubic-bezier(.4,0,.2,1), width 280ms cubic-bezier(.4,0,.2,1);
+}
+.admin-console .admin-refresh {flex: none; display: grid; place-items: center; width: 44px; padding: 0; background: transparent; color: var(--muted)}
+.admin-refresh:disabled svg {animation: admin-refresh-turn .7s linear infinite}
+@keyframes admin-refresh-turn {to {transform: rotate(360deg)}}
+@media (max-width: 1024px) {
+  .admin-toolbar {position: sticky; top: 0; z-index: 2}
+  #nav {gap: 18px}
+  #nav button {min-height: 54px; padding: 0 6px 8px; font-size: 13px}
+}
+@media (prefers-reduced-motion: reduce) {
+  #nav::after {transition: none}
+  .admin-refresh:disabled svg {animation: none}
+}
+.admin-console :is(.submit,[data-pool="limits"],[data-pool="in"]) {background:var(--accent);color:var(--ink)}
+.admin-console :is(input:not([type=checkbox]),textarea,select):not(:hover,:focus) {border-color:var(--line)}
+.admin-console :is(input:not([type=checkbox]),textarea,select) {background:var(--surface);color:var(--ink)}
+.admin-console input[type=checkbox] {accent-color:var(--accent)}
+.admin-console button:focus-visible {outline-color:#667f2d}
+.admin-console .up {color:#187f43}
+.admin-console .error {color:#b2323c}
+
+.admin-console .liquidity-controls {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+  gap: 24px;
+  margin-top: 14px;
+}
+.liquidity-controls > section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.liquidity-controls > section + section {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.pool-totals, .pool-limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pool-totals {display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 0}
+.pool-totals dt {color: var(--muted); font-size: 12px}
+.pool-totals dd {margin: 2px 0 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere}
+.liquidity-controls label {display: grid; gap: 4px}
+.pool-actions {display: flex; flex-wrap: wrap; gap: 6px}
+@media (max-width: 700px) {
+  .admin-console .liquidity-controls {grid-template-columns: minmax(0, 1fr); gap: 16px}
+  .liquidity-controls > section + section {border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0}
+}
+
+:is(#poolDialog,#recordFilterDialog) {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100% - 48px));
+  max-height: calc(100dvh - 48px);
+  padding: 0 24px 24px;
+  corner-shape: superellipse(1.5);
+  backdrop-filter: blur(16px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgb(32 32 32 / 18%);
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(6px) scale(.985);
+  transition: opacity 160ms, transform 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete;
+}
+:is(#poolDialog,#recordFilterDialog)[open] {opacity: 1; transform: none}
+:is(#poolDialog,#recordFilterDialog)::backdrop {
+  background: rgb(0 0 0 / 32%);
+  opacity: 0;
+  transition: opacity 160ms ease, overlay 160ms allow-discrete, display 160ms allow-discrete;
+}
+:is(#poolDialog,#recordFilterDialog)[open]::backdrop {opacity: 1}
+@starting-style {
+  :is(#poolDialog,#recordFilterDialog)[open] {opacity: 0; transform: translateY(6px) scale(.985)}
+  :is(#poolDialog,#recordFilterDialog)[open]::backdrop {opacity: 0}
+}
+:is(#poolDialog,#recordFilterDialog) .cardhead {margin: 0; min-height: 52px; padding-top: 20px; gap: 16px}
+#poolTitle {font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em}
+:is(#poolDialog,#recordFilterDialog) .cardhead button {display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; background: transparent; color: var(--muted); border-radius: 12px}
+.pool-market {display: flex; align-items: center; gap: 9px; margin: 16px 0; min-height: 36px}
+.pool-market .coin {width: 32px; height: 32px; font-size: 16px}
+.pool-market strong {font-size: 16px}
+.pool-market > :last-child {margin-left: auto; background: var(--control); color: var(--muted); padding: 3px 7px; border-radius: 5px; font-size: 12px}
+#poolForm {margin-top: 20px}
+#poolForm label {display: block; margin-bottom: 8px; font-size: 13px}
+.pool-amount-field {display: flex; align-items: center; gap: 8px; padding-right: 8px; border: 1px solid var(--line); border-radius: 12px; transition: border-color 140ms ease}
+.pool-amount-field:focus-within {border-color: var(--accent)}
+.pool-amount-field:has([aria-invalid=true]) {border-color: #ce3849}
+#poolAmount {flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 0; background: transparent; font-size: 16px; font-variant-numeric: tabular-nums}
+.pool-amount-field span, #poolMax {color: var(--muted); font-size: 12px; white-space: nowrap}
+#poolMax {min-height: 30px; padding: 4px 8px; background: transparent}
+#poolError:not(:empty) {margin-top: 8px; border-radius: 8px; background: #fcf0f1; color: #b72e3d; padding: 8px 12px; font-size: 12px}
+.pool-dialog-actions {display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px}
+.pool-dialog-actions button {min-height: 42px; min-width: 88px; padding: 10px 18px; border-radius: 12px; corner-shape: superellipse(1.5)}
+.pool-dialog-actions [data-dismiss-pool] {border: 1px solid var(--line); background: transparent; color: var(--muted)}
+@media (hover: hover) {
+  :is(#poolDialog,#recordFilterDialog) .cardhead button:hover, #poolMax:hover, .pool-dialog-actions [data-dismiss-pool]:hover {background: var(--control); color: var(--ink)}
+}
+:is(#poolDialog,#recordFilterDialog) button:active {transform: scale(.985)}
+@media (max-width: 1024px) {
+  html:has(:is(#poolDialog,#recordFilterDialog)[open]) {overflow: hidden}
+  :is(#poolDialog,#recordFilterDialog) {
+    inset: auto 0 var(--keyboard-inset, 0px);
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(var(--visible-height, 100dvh) - 18px);
+    padding: 0 18px max(20px, env(safe-area-inset-bottom));
+    opacity: 1;
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+    transform: translateY(100%);
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(.22,1,.36,1);
+  }
+  :is(#poolDialog,#recordFilterDialog)[open] {transform: none}
+  @starting-style {:is(#poolDialog,#recordFilterDialog)[open] {opacity: 1; transform: translateY(100%)}}
+  :is(#poolDialog,#recordFilterDialog) .cardhead {min-height: 70px; padding-top: 0}
+  #poolTitle {font-size: 24px}
+  .pool-market {margin: 0 0 18px; min-height: 48px}
+  #poolForm {margin-top: 12px}
+  #poolAmount {height: 44px}
+  #poolMax {background: var(--control)}
+  .pool-dialog-actions [data-dismiss-pool] {display: none}
+  #poolConfirm {width: 100%; min-height: 46px; font-size: 15px}
+}
+@media (prefers-reduced-motion: reduce) {:is(#poolDialog,#recordFilterDialog), :is(#poolDialog,#recordFilterDialog)::backdrop {transition: none}}
+
+/* Management workspace */
+.admin-console > header {position: sticky; top: 0; z-index: 5; height: 54px; gap: 12px; padding: 0 26px; background: var(--surface)}
+.admin-console main {max-width: none; padding: 0 0 24px}
+.admin-console .login {width: min(440px, calc(100% - 32px))}
+#dashboard {display: grid; grid-template-columns: clamp(158px,14vw,204px) minmax(0,1fr)}
+.admin-sidebar {position: sticky; top: 54px; align-self: start; padding: 22px 12px}
+@media(min-width: 901px) {
+  .admin-sidebar::before {content: ""; position: absolute; inset: 0 0 auto; min-height: max(100%,calc(100dvh - 54px)); z-index: -1; background: var(--surface); border-right: 1px solid var(--line)}
+  .admin-console .identity > span {display: flex; align-items: center; gap: 12px}
+  .admin-console .identity small {font-size: 13px; font-weight: 500; letter-spacing: 0}
+}
+.admin-sidebar > small {margin: 0 0 14px 12px; font-weight: 600}
+#sections {display: grid; gap: 4px}
+#sections button {background: transparent; color: var(--muted); text-align: left; padding: 12px 14px; line-height: 20px}
+#sections button[aria-pressed=true] {background: var(--selection); color: var(--ink)}
+#sections button:focus-visible {outline: none; text-decoration: underline; text-underline-offset: 3px}
+.admin-content {min-width: 0; width: 100%; max-width: 1440px; margin-inline: auto; padding: 18px clamp(18px,2.4vw,40px) 0}
+.admin-pagebar {display: grid; grid-template: "title refresh" auto "tabs tabs" auto / minmax(0,1fr) auto; align-items: center; margin-bottom: 12px}
+#pageTitle {grid-area: title}
+.admin-pagebar .admin-refresh {grid-area: refresh; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-width: 44px; padding: 0 8px; font-size: 13px}
+.admin-pagebar #tabBar {grid-area: tabs; margin: 4px 0 0}
+.admin-content h1 {font-size: 24px; letter-spacing: -.025em}
+.admin-refresh {height: 40px}
+.admin-content .admin-toolbar {position: static}
+.admin-console #msg:not(:empty) {max-width: max-content; margin: 12px auto 0; padding: 8px 12px; background: var(--surface); border-radius: 8px}
+.market-heading,.record-heading,.positions-heading,.limits-heading {display: flex; justify-content: space-between; align-items: center; gap: 12px}
+.market-heading {justify-content: flex-start; flex-wrap: wrap}
+.market-heading h2 {font-size: 18px}
+.accept-state {display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 3px 9px; background: var(--control); color: var(--muted); font-size: 12px}
+.accept-state::before {content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor}
+.accept-state[data-open=true] {background: #eff6ed; color: #28764b}
+.pool-overview {display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: 32px; margin: 16px 0}
+.pool-overview dl {margin: 0}
+.pool-overview dt,.pool-pnl {font-size: 13px; color: var(--muted)}
+.pool-balance dd {display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; margin: 2px 0 0}
+.pool-balance strong {font-size: clamp(30px,3.2vw,42px); line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere}
+.pool-balance dd span {font-size: 12px; color: var(--muted)}
+.pool-breakdown {display: grid; gap: 7px; width: min(100%,375px)}
+.pool-breakdown > div {display: flex; align-items: baseline; justify-content: space-between; gap: 10px}
+.pool-breakdown dt {flex: none}
+.pool-breakdown dd {margin: 0; text-align: right; overflow-wrap: anywhere}
+.pool-pnl {display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 12px}
+.pool-pnl span {display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px}
+.pool-pnl b {color: var(--ink); font-variant-numeric: tabular-nums}
+.positions-heading {margin: 8px 0 2px}
+.positions-heading h3 span {color: var(--muted); font-weight: 500}
+.admin-console .pool-text-button {background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; padding: 7px 6px}
+.admin-console .pool-text-button:hover {background: var(--page); color: var(--ink)}
+.card .positions-empty {font-size: 13px; color: var(--muted); margin: 4px 0 0}
+.pool-actions [data-pool="toggle"] {margin-left: auto}
+.limits-heading .pool-text-button {margin-block: -6px}
+#limitsForm .pool-actions {margin-top: 12px}
+#limitsError:empty {display: none}
+.record-heading {margin: 14px 0 6px}
+.record-heading button {font-size: 12px}
+.admin-console .scroll {scrollbar-width: thin; scrollbar-color: #c6c9c6 transparent}
+.desktop-records table {font-variant-numeric: tabular-nums}
+.desktop-records :is(th,td):not(:first-child) {text-align: right}
+.mobile-records, .rate-level button[data-rate-toggle], .rate-level td label > span {display: none}
+.record-filters {display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line)}
+.record-filters label {display: grid; gap: 5px; min-width: 0}
+.record-filters label:first-child {flex: 1 1 160px; max-width: 320px}
+.record-filters input,.record-filters button {height: 36px}
+.record-show-filter,.record-applied {display: none}
+.record-empty {display: flex; align-items: center; gap: 8px; margin: 0; min-height: 48px; color: var(--muted); font-size: 13px}
+.admin-console .record-empty button {padding: 6px; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 3px}
+.policy-summary {margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line)}
+.policy-summary > summary {padding: 8px 0; color: var(--ink); font-size: 14px; font-weight: 600}
+.policy-summary > summary span {padding-left: 4px; font-size: 12px; font-weight: 400; color: var(--muted)}
+#recordDateForm {display: grid; gap: 14px}
+#recordDateForm label {display: grid; gap: 5px}
+#recordDateForm input,.record-sheet-actions button {min-height: 44px}
+#recordFilterError {margin: 0}
+#recordFilterError:empty {display: none}
+.record-sheet-actions {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px}
+#recordResults > h3 {margin: 14px 0 6px}
+#recordResults .record-heading {margin-top: 0}
+#panel:has(> .rates-workspace) {container: rates-panel / inline-size}
+.rates-workspace {display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: start; padding-top: 6px}
+@container rates-panel (min-width: 1000px) {
+  .rates-workspace {grid-template-columns: minmax(0,1.38fr) minmax(0,1fr)}
+}
+.rates-workspace .editor-heading h2 {margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600}
+.rates-workspace thead th {background: var(--page); font-size: 12px}
+.rates-workspace :is(th,td) {padding: 9px 8px}
+.rates-form table {table-layout: fixed}
+.rates-form th:first-child {width: 12%}
+.rates-form .rate-level label {margin: 0}
+.rates-form .rate-level input {min-width: 0; text-align: right; font-variant-numeric: tabular-nums}
+.rates-form :is(th,td):not(:first-child) {text-align: right}
+.team-panel .scroll {max-height: min(65vh,480px)}
+.team-panel thead th {position: sticky; top: 0}
+.team-panel :is(th,td):last-child {text-align: right; font-variant-numeric: tabular-nums}
+.team-panel td {font-variant-numeric: tabular-nums}
+@media(max-width: 900px) {
+  #dashboard {display: block}
+  .admin-sidebar {top: 54px; z-index: 3; background: var(--page); padding: 0; border-bottom: 1px solid var(--line)}
+  .admin-sidebar > small {display: none}
+  #sections {position: relative; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0}
+  #sections button {padding: 12px 3px; text-align: center; border-radius: 0; font-weight: 400}
+  #sections button[aria-pressed=true] {background: transparent; font-weight: 700}
+  #sections::after {content: ""; pointer-events: none; position: absolute; bottom: 0; width: 33.3333%; height: 2px; transform: translateX(calc(var(--section-index,0) * 100%)); background: linear-gradient(to right, transparent calc(50% - 26px), var(--accent) calc(50% - 26px) calc(50% + 26px), transparent calc(50% + 26px)); transition: transform 280ms cubic-bezier(.4,0,.2,1)}
+  .admin-content {padding: 10px 16px 0}
+  .admin-content h1 {font-size: 21px}
+  .admin-pagebar {margin-bottom: 8px}
+  .admin-pagebar:has(#tabBar:not([hidden])) {grid-template: "tabs refresh" auto / minmax(0,1fr) auto}
+  .admin-pagebar:has(#tabBar:not([hidden])) #pageTitle {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)}
+  .admin-pagebar #tabBar {margin: 0}
+  .admin-pagebar .admin-refresh span {display: none}
+  .admin-pagebar #nav {padding-left: 6px; gap: 14px}
+  .admin-pagebar #nav button {padding-bottom: 2px; min-height: 44px}
+}
+@media(max-width: 700px) {
+  .admin-console > header {height: 54px; gap: 8px; padding: 0 14px}
+  .admin-sidebar {top: 54px}
+  .admin-content {padding-inline: 12px}
+  .pool-overview {grid-template-columns: minmax(0,1fr); gap: 12px; margin: 12px 0}
+  .pool-breakdown {display: flex; flex-wrap: wrap; gap: 8px 18px; width: auto}
+  .pool-breakdown > div {gap: 6px}
+  .pool-pnl {gap: 4px 12px}
+  .pool-balance strong {font-size: 32px}
+  .pool-totals {gap: 12px 22px}
+  .admin-console .pool-text-button {min-height: 36px}
+  .desktop-records {display: none}
+  .mobile-records {display: block}
+  .mobile-records details {margin: 0; border-bottom: 1px solid var(--line)}
+  .mobile-records summary {display: grid; grid-template-columns: minmax(0,1fr) auto 12px; gap: 4px 8px; align-items: center; padding: 12px 0; font-size: 13px; color: var(--ink); list-style: none}
+  .mobile-records summary::-webkit-details-marker {display: none}
+  .mobile-records summary strong {overflow-wrap: anywhere}
+  .mobile-records summary small {grid-column: 1 / 3}
+  .mobile-records summary::after {content: "⌄"; grid-column: 3; grid-row: 1; color: var(--muted)}
+  .mobile-records details[open] summary::after {transform: rotate(180deg)}
+  .mobile-records dl {display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; margin: 0 0 10px; background: var(--page); border-radius: 6px; font-size: 12px}
+  .mobile-records dt {color: var(--muted)}
+  .mobile-records dd {margin: 2px 0 0; overflow-wrap: anywhere}
+  .record-filters {display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; margin-bottom: 10px; padding-bottom: 12px}
+  .record-filters label:first-child {max-width: none}
+  .record-filters label:first-child span {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+  .record-filters .record-date,.record-filters .record-reset {display: none}
+  .record-show-filter {display: block}
+  .record-filters .record-show-filter,.record-filters input {height: 40px}
+  .record-applied {display: block; grid-column: 1 / -1; color: var(--muted); font-size: 12px}
+  #recordDateForm input {min-width: 0; max-width: 100%; font-size: 16px}
+  #recordFilters input[type=search], .rates-form .rate-level input, #limitsForm input {font-size: 16px}
+  #recordFilterDialog .cardhead button {font-size: 24px}
+  .rates-form table,.rates-form tbody {display: block}
+  .rates-form thead,.rates-form .desktop-level {display: none}
+  .rates-form .rate-level {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; margin-bottom: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px}
+  .rates-form .rate-level th {width: auto; grid-column: 1 / -1; padding: 0; border: 0}
+  .rate-level button[data-rate-toggle] {display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin: 0; padding: 0; background: transparent}
+  .rate-level .rate-summary {flex: 1; text-align: left; margin-inline: 12px 6px; color: var(--muted); font-size: 12px; font-weight: 400; white-space: normal}
+  .rate-level button[aria-expanded=true] .rate-summary {visibility: hidden}
+  .rate-chevron {color: var(--muted)}
+  .rate-level button[aria-expanded=true] .rate-chevron {transform: rotate(180deg)}
+  .rates-form .rate-level td {display: none; min-width: 0; padding: 0 0 12px; border: 0}
+  .rates-form .rate-level[data-open=true] td,.rate-level td label > span {display: block; text-align: left}
+  .rate-level td label > span {margin-bottom: 4px; white-space: normal}
+  .rates-workspace {padding-top: 0; gap: 12px}
+  .rates-workspace .editor-actions {padding-top: 8px}
+  .team-panel .scroll {max-height: none}
+  .team-panel table {table-layout: fixed}
+  .team-panel :is(th,td) {padding-inline: 4px; white-space: normal; overflow-wrap: anywhere}
+  .team-panel th:last-child {width: 24%}
+}
+@media(prefers-reduced-motion: reduce) {#sections::after {transition: none}}
+
+/* Short setting descriptions share a baseline with the editable panel. */
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(185px,.72fr) minmax(0,2fr);
+  align-items: start;
+  gap: clamp(20px,3vw,46px);
+  padding-top: 6px;
+}
+.settings-context {padding: 12px 0 0}
+.settings-context h2 {margin: 0; font-size: 19px; line-height: 1.4}
+.settings-context p {max-width: 25em; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65}
+.settings-editor {min-width: 0; padding: clamp(16px,1.65vw,24px)}
+.editor-heading,.editor-actions {display: flex; align-items: center; gap: 12px}
+.editor-heading {justify-content: space-between; margin-bottom: 16px}
+.editor-heading h3,.admin-console .editor-heading h3 label {font: 600 16px/1.4 var(--ui-font); color: var(--ink)}
+.editor-heading > span {color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums}
+.editor-actions {justify-content: flex-end; padding-top: 16px}
+.editor-actions [data-add] {margin-right: auto}
+.premium-grid {width: 100%; table-layout: fixed}
+.premium-grid th,.premium-grid td {padding: 9px 8px}
+.premium-grid th {background: var(--page); font-size: 12px}
+.premium-grid th:last-child,.premium-grid td:last-child {width: 66px; text-align: right}
+.premium-grid input {font-size: 14px; font-variant-numeric: tabular-nums}
+.admin-console .premium-grid [data-remove] {background: transparent; color: var(--muted); padding: 8px 4px}
+.admin-console .premium-grid [data-remove]:hover {color: var(--ink); text-decoration: underline}
+.review-option {display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; min-height: 36px; cursor: pointer}
+.admin-console .review-option {color: var(--ink); font-size: 14px}
+.review-option input {
+  appearance: none; position: relative; flex: none; width: 36px; height: 21px; margin: 0;
+  border: 1px solid #a8ada6; border-radius: 12px; background: #c7cbc5; cursor: pointer;
+}
+.review-option input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px;
+  border-radius: 50%; background: white; box-shadow: 0 1px 2px #0002; transition: transform 150ms ease;
+}
+.review-option input:checked {background: var(--accent); border-color: #819e42}
+.review-option input:checked::after {transform: translateX(15px)}
+.settings-editor .field-note {margin: -8px 0 12px; color: var(--muted); font-size: 13px}
+.settings-editor textarea {display: block; resize: vertical; min-height: 108px; font-size: 14px; line-height: 1.6}
+@media (max-width: 850px) {
+  .settings-layout {grid-template-columns: minmax(0,1fr); gap: 14px; padding-top: 0}
+  .settings-context {padding: 4px 2px 0}
+  .settings-context h2 {font-size: 17px}
+  .settings-context p {max-width: none; margin-top: 4px; font-size: 13px}
+  .review-option {margin-top: 8px}
+}
+@media(max-width: 480px) {
+  .settings-editor {padding: 14px}
+  .premium-grid th,.premium-grid td {padding: 8px 4px}
+  .premium-grid th {white-space: normal}
+  .premium-grid th:last-child,.premium-grid td:last-child {width: 44px}
+  .premium-grid input,.settings-editor textarea {font-size: 16px}
+}
+@media(prefers-reduced-motion: reduce) {.review-option input::after {transition: none}}
+@media(forced-colors: active) {.review-option input {appearance: auto}.review-option input::after {display: none}}
+
+/* Operator workspace */
+.admin-console {
+  --page: #fcfcfb;
+  --line: #d8ded5;
+  --ink: #19271d;
+  --muted: #526054;
+  --control: #edf0ea;
+}
+.admin-console ::selection {background: #dbeeb7; color: #19271d}
+.admin-console .login {padding: clamp(24px, 4vw, 40px)}
+.admin-console .login .submit {width: 100%; margin-top: 24px; min-height: 44px}
+#sections button {display: flex; align-items: center; gap: 10px}
+#sections button:not([aria-pressed=true]):hover {background: var(--control)}
+#sections button:focus-visible {outline: 2px solid #657d41; outline-offset: -3px}
+.admin-content .card:has(> .pool-summary) {padding: 0; overflow: hidden}
+.pool-summary {
+  color: var(--ink);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  margin-inline: clamp(16px, 2.2vw, 32px);
+  padding-block: clamp(18px, 2.2vw, 32px);
+  font-variant-numeric: tabular-nums;
+}
+.pool-summary .market-heading {justify-content: space-between}
+.pool-summary .pool-balance strong {font-family: var(--number-font); font-weight: 600}
+.pool-summary .pool-pnl {border: 0; padding: 0}
+.pool-summary .pool-breakdown {justify-self: end}
+.pool-summary ~ .positions-heading,
+.pool-summary ~ .positions-empty,
+.pool-summary ~ .desktop-records,
+.pool-summary ~ .mobile-records {margin-inline: clamp(16px, 2.2vw, 32px)}
+.pool-summary ~ :last-child {margin-bottom: 18px}
+.admin-console .desktop-records th {background: var(--page)}
+.admin-console .desktop-records tbody tr:hover {background: #f5f8f1}
+@media (min-width: 901px) {
+  .admin-content {padding-top: 26px}
+  .admin-content h1 {font-size: 28px}
+  .admin-pagebar {margin-bottom: 18px}
+  .pool-summary .pool-overview {margin-block: 24px}
+}
+@media (max-width: 900px) {
+  #sections button {justify-content: center; gap: 6px}
+}
+@media (max-width: 700px) {
+  .pool-summary .pool-breakdown {justify-self: stretch; display: grid; gap: 4px}
+  .pool-summary .pool-pnl {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px}
+  .pool-summary .pool-pnl span {display: grid; gap: 2px; overflow-wrap: anywhere}
+  .admin-console .pool-text-button {min-height: 44px}
+}

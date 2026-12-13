@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9fafc">
+<title>黄金对冲 · 管理方交易终端</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./terminal.css">
+<script defer src="./vendor/charts.js"></script><script defer src="./vendor/qr.js"></script><script type="module" src="./app.js"></script>
+</head><body>
+<header><div class="identity"><i class="emblem" aria-hidden="true"></i><span>黄金对冲</span></div>
+<span class="operator">管理方终端</span><nav data-indicator="line" aria-label="主导航"><a href="#trade">交易</a><a href="#referral">推荐</a></nav>
+<span class="demo"><i></i> 公开演示</span></header>
+<main id="trade">
+<div class="primary-column">
+<section class="market" id="market"><div class="symbol"><button id="favorite" aria-label="收藏交易对" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 256 256" width="17" height="17" fill="currentColor"><path class="star-regular" d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/><path class="star-fill" d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></button><i class="coin">Au</i><div><b id="pair"></b><small id="venue"></small></div></div>
+<div class="quote"><strong id="price"></strong><b id="change"></b></div><div class="metrics"><div><small>区间最低</small><b id="low"></b></div><span class="range-track" aria-hidden="true"></span><div><small>区间最高</small><b id="high"></b></div></div></section>
+<section class="charts" aria-label="黄金行情"><div class="tools"><div class="range-group"><div id="periods"></div><details id="rangeMenu"><summary id="moreRange">更多</summary><div id="extraPeriods" aria-label="更多周期"></div></details></div><details id="indicators"><summary>显示</summary><div><label><input type="checkbox" data-ma="0" checked> MA5</label><label><input type="checkbox" data-ma="1" checked> MA10</label><label><input type="checkbox" data-ma="2" checked> MA30</label><label><input type="checkbox" data-ma="3" checked> MA60</label><label><input type="checkbox" data-volume checked> 成交量</label></div></details></div>
+<div class="plot"><div class="legend" id="legend"></div><div id="chart"></div></div></section>
+<section class="records" id="positions"><div class="record-head"><div class="tabrow" id="recordsNav" data-indicator="line"></div><button id="reload" aria-label="刷新交易记录" title="刷新">⟳</button></div><div id="records"></div></section>
+</div><aside class="side-column"><section class="ticket" id="order"><div class="accountbar"><div class="switch" id="accounts" data-indicator="segment" aria-label="交易账户"></div><span id="status" class="tag"></span></div><div id="ticket">
+<div id="tradeMode" class="tabrow" data-indicator="line" aria-label="交易类型"></div>
+<div id="orderMode" class="switch order-mode" data-indicator="segment" aria-label="开平仓操作"></div>
+<div id="orderFields"></div></div></section>
+<section class="assets" id="balance"><small>账户状态</small><div class="cardhead"><h2>保证金与余额</h2><span id="assetAccount" class="tag"></span></div><div id="assets"></div></section></aside></main>
+<main id="referral" hidden>
+<section class="ref-hero" id="invite"><div class="ref-title"><h1>邀请好友<br>赚取 <em>超额</em> 返佣</h1><p>A 账户按团队级差返佣，B 账户按直推用户交易手续费的 10% 返佣。</p></div>
+<img class="seal" src="./media/commission.svg" alt="B 账户直推返佣 10%">
+<div class="invite-form"><label for="referrer">您的推荐人地址</label><input id="referrer" readonly><label for="invite-link">邀请链接</label><div class="copy"><input id="invite-link" readonly><button data-copy aria-label="复制邀请链接" title="复制邀请链接"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M16 4H5a1 1 0 0 0-1 1v11"/></svg></button></div>
+<div class="invite-actions"><button data-dialog="rules">查看返佣规则</button><button data-dialog="share" aria-label="分享邀请二维码" title="分享邀请二维码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4v-2h-3z"/></svg></button></div></div></section>
+<section id="flow"><h2>邀请流程</h2><ol class="flow-list">
+<li><img src="./media/step-0.png" alt=""><h3>分享邀请链接</h3><p>复制专属链接或分享二维码。</p></li>
+<li><img src="./media/step-1.png" alt=""><h3>建立邀约关系</h3><p>好友首次通过链接进入后，A、B 账户共用同一邀请关系。</p></li>
+<li><img src="./media/step-2.png" alt=""><h3>自动获得返佣</h3><p>佣金按账户规则入账，可在收益记录中查看。</p></li></ol></section>
+<section id="ref-records"><h2>我的记录</h2><div class="ref-summary"><div><small>累计推荐收益</small><strong id="earned"></strong></div><div><small>已邀请</small><b id="invited"></b></div><div><small>已返佣笔数</small><b id="paid"></b></div></div>
+<div id="ref-tabs" data-indicator="line" class="tabrow" aria-label="推荐记录"></div><div id="ref-table"></div></section></main>
+<nav class="dock" aria-label="当前页面分区"></nav>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="cardhead"><h2 id="dialog-title"></h2><button id="dismiss" aria-label="关闭弹窗"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="dialog-body"></div><div role="status" id="dialogFeedback"></div></dialog>
+<div role="status" id="notice"></div></body></html>

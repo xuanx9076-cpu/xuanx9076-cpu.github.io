@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黄金对冲 · 管理后台</title><link rel="stylesheet" href="../style.css"><script type="module" src="./app.js"></script></head><body class="admin-console"><header><div class="identity"><i class="emblem"></i><span>黄金对冲<small>管理方运营后台</small></span></div><span class="demo">公开演示</span><button id="logout" hidden>退出</button></header><main><section class="card login" id="login"><h1>管理后台登录</h1><form><button class="submit">进入后台</button></form></section><div id="dashboard" hidden>
+  <aside class="admin-sidebar">
+    <small>运营工作台</small>
+    <div id="sections" aria-label="工作台导航" role="group">
+      <button data-section="流动性"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h4l3-9 4 13 3-8h4"/></svg>流动性</button>
+      <button data-section="业务记录"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h4"/></svg>业务记录</button>
+      <button data-section="运营设置"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h8m4 0h6M3 16h3m4 0h11 M11 5v6m-5 2v6"/></svg>运营设置</button>
+    </div>
+  </aside>
+  <div class="admin-content">
+    <div class="admin-pagebar"><h1 id="pageTitle">流动性</h1>
+      <button class="admin-refresh" type="button" data-refresh aria-label="刷新当前模块" title="刷新当前模块">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5v5h-5"/><path d="M20.2 9a8.5 8.5 0 1 0-1.7 8.8"/></svg>
+        <span aria-hidden="true">刷新</span>
+      </button>
+      <div class="admin-toolbar" id="tabBar" hidden><div id="navScroll"><div id="nav" role="tablist"></div></div></div>
+    </div>
+    <div id="panel"></div>
+  </div>
+</div><p class="error" role="status" id="msg"></p></main>
+<dialog id="poolDialog" aria-labelledby="poolTitle" aria-describedby="poolMarket">
+  <div class="cardhead">
+    <h2 id="poolTitle"></h2>
+    <button type="button" data-dismiss-pool aria-label="关闭弹窗"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="pool-market" id="poolMarket"><span class="coin" aria-hidden="true">Au</span><strong>XAU / GOLD</strong><span>管理方流动性池</span></div>
+  <form id="poolForm" novalidate>
+    <label for="poolAmount">划转金额</label>
+    <div class="pool-amount-field">
+      <input id="poolAmount" name="amount" type="text" inputmode="decimal" autocomplete="off" autofocus required placeholder="0.00" aria-describedby="poolError">
+      <span>模拟计价单位</span>
+      <button type="button" id="poolMax" hidden>最大</button>
+    </div>
+    <div id="poolError" class="error" role="alert"></div>
+    <div class="pool-dialog-actions">
+      <button type="button" data-dismiss-pool>取消</button>
+      <button type="submit" id="poolConfirm" class="submit"></button>
+    </div>
+  </form>
+</dialog></body></html>
