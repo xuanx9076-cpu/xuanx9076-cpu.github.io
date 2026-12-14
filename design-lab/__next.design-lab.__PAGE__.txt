@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
-3:I[28695,[],"OutletBoundary"]
+3:I[90484,[],"OutletBoundary"]
 4:"$Sreact.suspense"
 :HL["/_next/static/css/fb3a2bb5fa711559.css","style"]
-0:{"rsc":["$","$1","c",{"children":["$L2",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/fb3a2bb5fa711559.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"vW0p9fcJIOfXSVyFdT60T"}
+0:{"rsc":["$","$1","c",{"children":["$L2",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/fb3a2bb5fa711559.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"5vGqHr4xASOEAmKkSQ8CO"}
 5:null
 2:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}

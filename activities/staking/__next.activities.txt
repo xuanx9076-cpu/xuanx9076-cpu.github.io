@@ -1,8 +1,8 @@
 1:"$Sreact.fragment"
-2:I[99166,[],""]
-3:I[20211,["1494","static/chunks/1494-627c470b60efd1d5.js","9363","static/chunks/9363-4fbc1a36e1fb6909.js","8622","static/chunks/8622-7217d59c33af741e.js","6182","static/chunks/6182-1f305f00e63c08f4.js","2980","static/chunks/2980-22199659cad006f2.js","7031","static/chunks/7031-ef8570ffbfa8d711.js","5262","static/chunks/5262-631d467e16617de6.js","8557","static/chunks/app/activities/template-e96bed36fd9709f4.js"],"ActivityNavigation"]
-4:I[40788,[],""]
+2:I[57121,[],""]
+3:I[72653,["9992","static/chunks/9992-599d2cf8c848c2f3.js","8500","static/chunks/8500-287dd3e5d372ba6f.js","8320","static/chunks/8320-e96f1cd87455a0f4.js","6660","static/chunks/6660-aa45c1b899049e24.js","4230","static/chunks/4230-c37bbb7a6084a8ff.js","1075","static/chunks/1075-cbbac6f82da1c562.js","4548","static/chunks/4548-6f0563742dfeb4bf.js","8557","static/chunks/app/activities/template-5c44356741b4f4d6.js"],"ActivityNavigation"]
+4:I[74581,[],""]
 :HL["/_next/static/css/e1c15917979ce78f.css","style"]
-:HL["/_next/static/css/76419c42e3bdad73.css","style"]
+:HL["/_next/static/css/b2654ac8efae15fd.css","style"]
 5:[]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/e1c15917979ce78f.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/76419c42e3bdad73.css","precedence":"next"}]],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{"children":["$","$L4",null,{}]}],"templateStyles":[],"templateScripts":[]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W5","buildId":"vW0p9fcJIOfXSVyFdT60T"}
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/e1c15917979ce78f.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/b2654ac8efae15fd.css","precedence":"next"}]],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{"children":["$","$L4",null,{}]}],"templateStyles":[],"templateScripts":[]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W5","buildId":"5vGqHr4xASOEAmKkSQ8CO"}
