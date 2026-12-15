@@ -3,7 +3,7 @@
 :HL["/_next/static/css/5ef370f94277b25f.css","style"]
 :HL["/_next/static/css/f806d791b739300f.css","style"]
 :HL["/_next/static/css/acf0f3997253b981.css","style"]
-:HL["/_next/static/css/3d1e2d0d48bcfcb4.css","style"]
+:HL["/_next/static/css/08a1ec6ee9c639da.css","style"]
 :HL["/_next/static/css/e1c15917979ce78f.css","style"]
 :HL["/_next/static/css/ab93fbc191fa0d2f.css","style"]
 :HL["/styles/order-ratio-hint-648179102a09.css","style"]
