@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
-2:I[55758,["5592","static/chunks/c15bf2b0-d565fc5052a6465c.js","8638","static/chunks/8638-0f92aa5e4daee615.js","6660","static/chunks/6660-082c4a1d632ab77b.js","3246","static/chunks/3246-344befdcacde75b5.js","5232","static/chunks/app/svg-studio/page-86196cbb2ffddc57.js"],"SVGStudio"]
+2:I[55758,["5592","static/chunks/c15bf2b0-d565fc5052a6465c.js","8638","static/chunks/8638-0f92aa5e4daee615.js","6660","static/chunks/6660-fa8225c5749a416b.js","3246","static/chunks/3246-344befdcacde75b5.js","5232","static/chunks/app/svg-studio/page-86196cbb2ffddc57.js"],"SVGStudio"]
 3:I[90484,[],"OutletBoundary"]
 4:"$Sreact.suspense"
 :HL["/_next/static/css/0847a975dacbddf0.css","style"]
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0847a975dacbddf0.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"bDwnXht4BazyUBoMFafwy"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0847a975dacbddf0.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"nYeWVuWjjJKws625oKvfN"}
 5:null
