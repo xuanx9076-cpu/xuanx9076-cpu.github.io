@@ -6,4 +6,4 @@
 :HL["/_next/static/css/3b33c76df021a8bf.css","style"]
 :HL["/_next/static/css/ad6d2f29e35a68fc.css","style"]
 :HL["/styles/order-ratio-hint.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"liquidity","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"DATJhCczx9D55PU_Cs4ni"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"liquidity","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"OMMYMmP3Mgm8S4ldu3fr1"}
