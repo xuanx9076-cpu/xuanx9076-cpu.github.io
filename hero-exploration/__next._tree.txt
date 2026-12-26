@@ -2,5 +2,5 @@
 :HL["/_next/static/css/e5d7b993167b03c0.css","style"]
 :HL["/_next/static/css/bfb200d8ae6838ab.css","style"]
 :HL["/_next/static/css/7ee4cd6e97fbfafa.css","style"]
-:HL["/styles/order-ratio-hint-648179102a09.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"hero-exploration","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"D_LDtFVWMhWQ_MjdGpHlo"}
+:HL["/styles/order-ratio-hint.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"hero-exploration","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"j4WV08TcR2n5fiSspaNuq"}
