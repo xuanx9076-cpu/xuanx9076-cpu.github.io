@@ -6,4 +6,4 @@
 :HL["/_next/static/css/c3628a890f42431a.css","style"]
 :HL["/_next/static/css/777f6c5c5ec6543e.css","style"]
 :HL["/styles/order-ratio-hint.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"activities","param":null,"prefetchHints":0,"slots":{"children":{"name":"deposit","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"X_npThcIH88ybexwRdsR7"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"activities","param":null,"prefetchHints":0,"slots":{"children":{"name":"deposit","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"0CeO_1mBBKiWj7ppXVC7T"}
