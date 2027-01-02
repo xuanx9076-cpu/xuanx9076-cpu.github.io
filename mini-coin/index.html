@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9fafc">
+  <meta name="mini-backend" content="browser">
+  <title>趣味mini币</title>
+  <link rel="icon" href="./assets/fu.svg">
+  <link rel="preload" href="./assets/plex.ttf" as="font" type="font/ttf" crossorigin>
+<style>@font-face {
+  font-family:"IBM Plex Sans";
+  src:url("./assets/plex.ttf") format("truetype");
+  font-weight:600;
+  font-display:swap;
+}
+:root {
+  --bg:#f9fafc;
+  --text:#141615;
+  --muted:#626560;
+  --line:#e4e6e3;
+  --surface:#fff;
+  --accent:#acd64b;
+  --deep:#536c1d;
+  --selected:#e4efcb;
+  --subtle:#eeefed;
+  --numeric:"IBM Plex Sans", -apple-system, sans-serif;
+  --gap:clamp(18px,2.25vw,32px);
+  --bar:64px;
+  --frame:min(1280px, 91.6%);
+  color-scheme:light;
+  scroll-padding-top:calc(var(--bar) + 22px);
+  scroll-behavior:smooth;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.5 Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,dl,dd {margin:0}
+h2 {font-size:20px;line-height:1.4;font-weight:650}
+button,input,select,textarea {font:inherit;color:inherit}
+button,summary,a {-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+button {border:0;padding:0;background:transparent}
+button:disabled {cursor:default}
+a {color:inherit;text-decoration:none}
+:focus-visible {outline:2px solid var(--deep);outline-offset:3px}
+::selection {background:var(--selected);color:var(--text)}
+.ico,.guide svg {flex:none;fill:currentColor;vertical-align:middle}
+.topbar {position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-inner,.brand,#navigation,#navigation a,#tools,.choice,.dropdown summary,.toolbar-right,.manage-link,
+.guide,.primary,.secondary,.btn-row,.line,.task-title,.prize,.record-line,.record-tabs,.export-btn,
+.dialog-head,.dialog-buttons,.input-box,.input-label,.live,.pill {display:flex;align-items:center}
+.top-inner {width:min(1500px,96%);height:var(--bar);margin:auto;gap:clamp(32px,4vw,68px)}
+.brand {gap:12px}
+.brand img {display:block;width:102px;height:28px}
+.brand span {border-left:1px solid #d0d2ce;padding-left:12px;font-size:20px;font-weight:750;line-height:1;letter-spacing:-.045em}
+#navigation {height:100%;gap:clamp(18px,2.4vw,36px)}
+#navigation a {height:100%;gap:7px;position:relative;font-weight:550;color:var(--muted);white-space:nowrap}
+#navigation a.chosen,#navigation a:hover {color:var(--text)}
+#navigation a.chosen::after,.mode-tabs [aria-current=page]::after,.record-tabs [aria-pressed=true]::after {
+  content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:2px;background:var(--accent)
+}
+#navigation a.chosen::after {height:2px;bottom:8px}
+#tools {margin-left:auto;gap:10px}
+.dropdown {position:relative}
+.dropdown summary,.manage-link {list-style:none;gap:7px;font-size:13px;font-weight:550;line-height:20px;min-height:36px;padding:8px 13px;border-radius:9px;background:var(--subtle);white-space:nowrap}
+.dropdown summary::-webkit-details-marker {display:none}
+.dropdown[open] summary,.dropdown summary:hover,.manage-link:hover {background:#e6e8e5}
+.dropdown .pop {position:absolute;top:calc(100% + 7px);right:0;min-width:166px;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 34px #1a25121a;padding:5px;z-index:7}
+.choice {width:100%;gap:9px;min-height:42px;padding:8px 12px;font-size:14px;border-radius:8px;text-align:left}
+.choice:hover,.choice:focus-visible {background:var(--bg)}
+.choice svg:last-child:not(:first-child) {margin-left:auto;color:var(--deep)}
+.pop hr {border:0;border-top:1px solid var(--line);margin:4px 7px}
+.menu-caption,.address {display:block;font-size:12px;padding:8px 12px 0;color:var(--muted)}
+.address {width:242px;overflow-wrap:anywhere;color:var(--text);padding:4px 12px 10px;font-size:13px}
+.wallet-balance {display:flex;justify-content:space-between;padding:8px 12px;border-block:1px solid var(--line);font-size:13px}
+.wrap {width:var(--frame);margin:auto}
+.hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:clamp(236px,20vw,282px);margin:12px 0 4px}
+.intro {position:relative;z-index:1}
+.live {width:fit-content;gap:6px;font-size:12px;line-height:1.4;font-weight:600}
+.live::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.live.stopped::before {background:#9a9c98}
+.intro h1 {font-size:clamp(46px,4.8vw,68px);line-height:1.14;letter-spacing:-.045em;font-weight:750;margin:8px 0 14px}
+.intro p {font-size:17px;color:var(--muted)}
+.guide {width:fit-content;min-height:42px;gap:9px;padding:8px 16px;border-radius:9px;border:1px solid #b9bdb6;font-size:13px;font-weight:600;margin-top:20px}
+.guide:hover {background:var(--subtle)}
+.guide svg {width:15px;height:15px}
+.hero picture {justify-self:center;width:min(100%,398px);display:block;pointer-events:none}
+.hero img {display:block;width:100%;height:auto}
+#toolbar,.mode-tabs {display:flex;align-items:center}
+#toolbar {justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.mode-tabs,.record-tabs {gap:clamp(18px,2.6vw,36px)}
+.mode-tabs a,.record-tabs button {position:relative;font-size:20px;line-height:28px;font-weight:650;color:#777b75;white-space:nowrap;padding:12px 0 17px}
+.mode-tabs [aria-current=page],.record-tabs [aria-pressed=true] {color:var(--text)}
+.toolbar-right {gap:12px}
+.coin-picker summary {background:transparent;font-size:14px}
+.coin-picker .pop {min-width:124px}
+.coin-picker .choice:has(svg) {background:var(--selected)}
+.paper {background:var(--surface);border:1px solid #e9ebe7;border-radius:18px}
+.balances,.tasks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.balances article,.task {position:relative;padding:var(--gap);min-width:0}
+.balances article {display:flex;flex-direction:column}
+.balances article+article::before,.task+.task::before {
+  content:"";position:absolute;inset:var(--gap) auto var(--gap) 0;width:1px;background:var(--line)
+}
+.balances h2 {display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px}
+.pill {font-weight:500;font-size:12px;line-height:1.6;padding:1px 7px;background:#f1f2ef;color:var(--muted);border-radius:5px}
+.pill.joined {color:var(--deep);background:var(--selected)}
+.figure {font:600 clamp(32px,2.9vw,40px)/1.25 var(--numeric);letter-spacing:-.035em;margin:9px 0 14px;overflow-wrap:anywhere}
+.figure small {font:600 16px/1.2 var(--numeric);letter-spacing:0}
+.facts {display:grid;gap:7px}
+.facts div {display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:12px}
+.facts dt,.help,.line span,.level,.prize,.input-label span {color:var(--muted)}
+.facts dd {font-weight:550;overflow-wrap:anywhere}
+.btn-row {gap:8px;margin-top:auto;padding-top:19px}
+.primary,.secondary {width:fit-content;min-height:40px;border-radius:9px;padding:9px 18px;gap:7px;justify-content:center;font-weight:600;line-height:1.4}
+.primary {background:var(--accent);color:#172009}
+.secondary {background:var(--subtle)}
+.primary:enabled:hover,.secondary:hover {filter:brightness(.96)}
+.primary:disabled,.secondary:disabled {background:#f3f4f2;color:#898c86;filter:none}
+.wallet-connect {font-size:13px;min-height:36px;padding:8px 15px}
+.block {margin-top:clamp(34px,3.4vw,48px)}
+.line,.prize,.record-line,.dialog-head,.input-label,footer {justify-content:space-between}
+.line {margin-bottom:16px}
+.line span,.level,.prize {font-size:13px}
+.tasks {grid-template-columns:repeat(var(--columns),minmax(0,1fr));overflow:hidden}
+.task {display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:left;overflow-wrap:anywhere;transition:background .16s}
+.task:focus-visible {outline-offset:-4px}
+.task:hover {background:#f6f8f2}
+.task-title {font-size:16px;font-weight:600;gap:9px;margin-bottom:auto;padding-bottom:4px}
+.task-title svg:last-child {margin-left:auto;color:var(--muted)}
+.level strong {font:600 24px/1.2 var(--numeric);color:var(--text);margin-right:4px}
+.prize b {color:var(--text);font-weight:600}
+.task progress {appearance:none;border:0;background:#e5e7e3;border-radius:10px;overflow:hidden;width:100%;height:6px}
+.task progress::-webkit-progress-bar {background:#e5e7e3}
+.task progress::-webkit-progress-value {background:var(--accent);border-radius:8px}
+.task progress::-moz-progress-bar {background:var(--accent)}
+.task:nth-child(3n+1)::before {display:none}
+.task:nth-child(n+4) {border-top:1px solid var(--line)}
+.record-line {border-bottom:1px solid var(--line)}
+.record-tabs small {margin-left:6px;font:600 14px var(--numeric)}
+.export-btn {gap:6px;color:var(--muted);font-size:13px}
+.record-list,.level-list {overflow-x:auto}
+.record-list table,.level-list table {width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+.record-list :is(td,th),.level-list :is(td,th) {padding:15px 10px;border-bottom:1px solid var(--line)}
+.record-list :is(td,th):last-child,.level-list :is(td,th):last-child {text-align:right}
+.record-list th,.level-list th {font-weight:450;color:var(--muted);font-size:13px}
+.empty,.loading {color:var(--muted);padding:38px 12px;display:grid;place-items:center;gap:10px}
+.empty svg {color:#a8ada3}
+#rules ol {margin:16px 0 0;padding-left:21px;color:var(--muted);line-height:1.85}
+#rules li {padding-left:4px;margin-top:6px}
+footer {display:flex;gap:15px;margin-top:54px;padding:24px 0 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+html:has(dialog[open]) {overflow:hidden}
+.dialog-head {margin-bottom:22px}
+.dialog-head button {width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
+.dialog-head button:hover,.max-btn:hover {background:var(--subtle)}
+.dialog-body {display:grid;gap:16px;line-height:1.7}
+.dialog-body .facts {gap:12px}
+.dialog-body .facts dd {text-align:right}
+.dialog-buttons {justify-content:flex-end;gap:10px;margin-top:24px}
+.dialog-body .dialog-buttons {margin-top:0;flex-wrap:wrap}
+.help,.form-error {font-size:13px}
+.input-box {border:1px solid #cdd0cb;border-radius:10px;gap:10px;padding:6px 12px;min-width:0}
+.input-label+ .input-box,.dialog-body label+.input-box {margin-top:-8px}
+.input-box:focus-within {border-color:var(--deep)}
+.input-box input {flex:1;min-width:0;width:100%;height:38px;border:0;outline:0;font-size:16px;background:transparent}
+.input-label {flex-wrap:wrap;gap:6px}
+.input-label span {font-size:13px}
+.max-btn {padding:3px 7px;border-radius:6px;color:var(--deep);font-size:13px;font-weight:600}
+.level-list {font-size:13px}
+.level-list :is(td,th) {padding:10px 5px}
+#copy-info:empty {display:none}
+.form-error {margin-top:14px;color:#ae333d}
+#message {position:fixed;bottom:40px;left:50%;transform:translateX(-50%);border-radius:10px;background:#20251d;color:white;padding:11px 18px;z-index:20;max-width:90vw;width:max-content}
+#message.error,#persistence {background:#fbe8e4;color:#912a23}
+#persistence {padding:10px 12px;margin-bottom:12px}
+@media(max-width:960px) {
+  .top-inner {gap:22px}
+  #navigation {gap:14px}
+  #navigation a {font-size:13px}
+  .demo-menu summary span {display:none}
+  .brand span {display:none}
+  .hero picture {width:min(100%,340px)}
+  .intro p {font-size:15px}
+  .balances .facts div {grid-template-columns:40% minmax(0,1fr)}
+  .tasks {grid-template-columns:1fr}
+  .task+.task::before,.task:nth-child(3n+1):not(:first-child)::before {
+    display:block;inset:0 var(--gap) auto;height:1px;width:auto
+  }
+  .task:nth-child(n+4) {border-top:0}
+  .task {gap:9px}
+}
+@media(max-width:800px) {
+  :root {--bar:98px;--frame:calc(100% - 36px)}
+  .top-inner {width:var(--frame);display:grid;grid-template-columns:1fr auto;grid-template-rows:56px 42px;gap:0}
+  #tools {grid-column:2;grid-row:1;gap:5px}
+  #navigation {grid-column:1/-1;grid-row:2;justify-content:space-between;gap:10px}
+  #navigation a.chosen::after {bottom:0}
+  .brand img {width:94px}
+  .brand span {display:inline;font-size:17px}
+  #tools summary,.wallet-connect {padding:8px 10px;font-size:12px}
+  #tools .demo-menu summary {gap:3px}
+  .hero {min-height:210px;grid-template-columns:1.15fr 1fr}
+  .intro h1 {font-size:clamp(32px,6vw,46px)}
+  .intro p {font-size:14px}
+  .figure {font-size:31px}
+  .btn-row>* {padding-inline:13px}
+  .balances .facts div {grid-template-columns:1fr 1.25fr;gap:6px}
+  .mode-tabs a,.record-tabs button,h2 {font-size:17px}
+  .record-tabs {gap:16px}
+  .record-tabs button {font-size:15px}
+}
+@media(max-width:600px) {
+  :root {--frame:calc(100% - 32px)}
+  .brand span,.export-btn span {display:none}
+  .hero {min-height:198px;margin:12px 0;grid-template-columns:57% 43%}
+  .hero picture {width:134%;margin-left:-5%}
+  .hero {overflow:clip}
+  .intro h1 {margin:6px 0 9px;font-size:clamp(30px,8.4vw,44px)}
+  .intro p {font-size:13px;max-width:15em}
+  .guide {margin-top:13px;min-height:36px;font-size:12px;padding:7px 12px}
+  .mode-tabs {gap:16px}
+  #toolbar {margin-bottom:12px;gap:6px}
+  .toolbar-right {gap:4px}
+  .dropdown.coin-picker summary {padding-inline:6px}
+  .manage-link {padding:7px 9px;font-size:12px;gap:4px}
+  .mode-tabs a {font-size:16px;padding:10px 0 12px}
+  .paper {border-radius:14px}
+  .balances {grid-template-columns:1fr}
+  .balances article+article::before {inset:0 var(--gap) auto;height:1px;width:auto}
+  .balances .facts div {grid-template-columns:1fr auto;font-size:13px}
+  .figure {margin:7px 0 11px}
+  .figure small {font-size:14px}
+  .btn-row {padding-top:13px}
+  .btn-row>* {min-height:42px;padding-inline:18px}
+  .line {margin-bottom:12px}
+  .block {margin-top:30px}
+  .record-tabs {gap:13px}
+  .record-tabs button {padding:8px 0 12px;font-size:14px}
+  .record-tabs small {margin-left:3px;font-size:12px}
+  .record-list thead {display:none}
+  .record-list :is(table,tbody,tr) {display:block}
+  .record-list tr {padding:10px 0;border-bottom:1px solid var(--line)}
+  .record-list td,.record-list td:last-child {display:flex;justify-content:space-between;gap:8px;white-space:normal;border:0;padding:4px 0;text-align:right;font-size:13px;overflow-wrap:anywhere}
+  .record-list td::before {content:attr(data-title);flex:none;color:var(--muted)}
+  .dialog-buttons>* {min-height:44px}
+  footer {font-size:12px;flex-wrap:wrap}
+}
+@media(max-width:375px) {
+  .manage-link span {display:none}
+  .account-menu summary {gap:5px}
+  .brand img {width:82px}
+  .demo-menu .pop {right:-40px}
+  .record-tabs {gap:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  :root {scroll-behavior:auto}
+  .task {transition:none}
+}
+
+/* Ticket shortcuts and pool quotes */
+.ticket-actions,.trade-links {display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.ticket-actions>* {flex:none}
+.trade-links {padding:0;gap:clamp(10px,1.3vw,20px)}
+.trade-links a {display:flex;align-items:center;min-height:38px;font-size:13px;font-weight:550;white-space:nowrap;color:#41453e}
+.trade-links a:hover {color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.balance-view {display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:20px}
+.balance-view .facts div {grid-template-columns:1fr 1.3fr;gap:6px}
+.price-preview {text-align:left;padding:0 4px;align-self:start;min-width:0;border-radius:8px}
+.price-heading,.price-caption,.chart-axis,.chart-readout {display:flex;align-items:center;justify-content:space-between;color:var(--muted)}
+.price-heading {font-weight:550;font-size:13px;line-height:24px}
+.price-preview:hover .price-heading {color:var(--deep)}
+.price-preview strong,.chart-readout b {display:block;font:600 19px/1.4 var(--numeric);color:var(--text);overflow-wrap:anywhere}
+.price-preview strong {margin-top:6px}
+.price-plot {position:relative;margin:10px 4px 3px 0;color:#79a82a}
+.price-plot svg {display:block;width:100%;height:61px;overflow:visible}
+.price-marker {position:absolute;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #a8d44b38}
+.price-guide {position:absolute;inset:0 auto 0 0;border-left:1px dashed currentColor;opacity:.65}
+.price-caption,.chart-axis {font-size:12px}
+.chart-axis {font-size:11px}
+.chart-tabs {display:flex;gap:22px;border-bottom:1px solid var(--line)}
+.chart-tabs button {padding:6px 0 10px;color:var(--muted);font-weight:550;border-bottom:2px solid transparent}
+.chart-tabs [aria-pressed=true] {border-color:var(--accent);color:var(--text)}
+.chart-readout {flex-wrap:wrap;font-size:13px;gap:4px}
+.chart-readout b {font-size:23px}
+#price-detail {min-width:0}
+#price-detail .price-plot {margin:18px 5px 10px;cursor:crosshair;touch-action:pan-y;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 33.33%)}
+#price-detail .price-plot svg {height:145px}
+#price-detail .help {margin-top:14px}
+#price-detail+.facts {border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:1060px) {
+  .balance-view {gap:10px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .balance-view .facts div {grid-template-columns:1fr auto}
+  .trade-links {gap:12px}
+  .ticket-actions {gap:6px 12px}
+  .ticket-actions>.primary,.ticket-actions>.secondary {padding-inline:12px}
+}
+@media(min-width:601px) and (max-width:920px) {
+  .trade-links {width:100%;justify-content:space-between;max-width:260px}
+  .price-preview strong {font-size:16px}
+  .balance-view .facts div {font-size:13px;display:flex;flex-wrap:wrap;gap:2px 10px}
+  .balance-view .facts dd {margin-left:auto}
+}
+@media(min-width:601px) and (max-width:720px) {
+  .balances {grid-template-columns:1fr}
+  .balances article+article::before {inset:0 var(--gap) auto;height:1px;width:auto}
+  .trade-links {width:auto;gap:24px}
+}
+@media(max-width:600px) {
+  .balance-view {gap:12px}
+  .price-heading {font-size:12px}
+  .price-preview strong {font-size:16px}
+  .price-plot svg {height:50px}
+  .trade-links {gap:10px;min-height:auto}
+  .trade-links a {font-size:12px}
+  .ticket-actions {gap:3px 12px}
+  .ticket-actions>.primary,.ticket-actions>.secondary {font-size:13px;gap:4px}
+}
+@media(max-width:370px) {
+  .trade-links {width:100%;gap:18px}
+  .trade-links a {font-size:13px}
+  .balance-view .facts div {display:flex;gap:4px;flex-wrap:wrap;justify-content:space-between}
+  .price-preview strong {font-size:14px}
+}
+
+/* One modal stack for the activity, project console and nested confirmations. */
+dialog::backdrop {background:rgb(20 23 20 / .32);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog[data-sheet] {position:fixed;inset:auto 0 0;color:var(--text);overscroll-behavior:contain}
+dialog[data-sheet=closing] {pointer-events:none}
+.sheet-handle {height:20px;display:grid;place-items:center}
+.sheet-handle::before {content:"";width:36px;height:4px;border-radius:6px;background:#dcdfda}
+.sheet-handle,[data-sheet-drag] {touch-action:none;cursor:grab;user-select:none}
+.sheet-handle:active,[data-sheet-drag]:active {cursor:grabbing}
+#sheet,#management-sheet.login {
+  width:min(480px,100%);max-width:100%;max-height:calc(100dvh - env(safe-area-inset-top) - 14px);
+  overflow:auto;margin:auto auto 0;border:0;background:var(--surface);
+  padding:0 24px calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;
+}
+#sheet {scroll-padding-bottom:22px}
+.dialog-head {margin:2px 0 18px}
+.dialog-head button,.sheet-x {display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;color:var(--muted)}
+.dialog-head button,.login-brand .sheet-x {margin-right:-7px}
+.dialog-head button:hover,.sheet-x:hover {background:var(--subtle)}
+#sheet .dialog-buttons>* {flex:1;min-height:44px}
+#sheet .dialog-buttons:has(> :only-child) {margin-top:4px}
+#sheet .dialog-body,.dialog-body>* {min-width:0}
+#sheet .form-error {font-size:13px}
+#management-sheet:not(.login) {
+  --mg-edge:max(clamp(16px,5vw,72px),calc((100% - 1160px) / 2));
+  width:100%;max-width:none;height:calc(100dvh - 56px - env(safe-area-inset-top));max-height:none;
+  background:none;margin:0;padding:0;border:0;overflow:visible;
+}
+#management-sheet>.sheet-x {position:absolute;right:max(16px,env(safe-area-inset-right));top:-46px;width:34px;height:34px;color:#fff;background:#151714ad}
+#management-sheet>.sheet-x:hover {background:#151714da}
+.management-panel {display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100%;border-radius:22px 22px 0 0;background:white}
+.manager-heading {position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;margin:0 var(--mg-edge);padding-bottom:5px;gap:6px}
+.manager-heading h2 {font-size:clamp(19px,2vw,24px);outline:none}
+.manager-heading .toolbar-right {gap:4px}
+.staff-menu summary {width:36px;height:36px;padding:0;justify-content:center}
+.staff-menu summary svg+svg {display:none}
+#manager-scroll {overflow:auto;overscroll-behavior:contain;scroll-padding:60px 0 90px}
+#manager-content {margin-inline:var(--mg-edge);padding-bottom:env(safe-area-inset-bottom)}
+#manager-content .mc-tabs {position:sticky;z-index:3;top:0;background:white}
+#management-sheet.login {
+  inset:0;margin:auto;width:min(440px,calc(100% - 32px));border-radius:20px;
+  max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding-block:16px 22px;
+}
+.login-brand,.login-wallet,.login-panel small,.login-address {display:flex;align-items:center}
+.login-brand {gap:12px}
+.login-brand span {font-size:13px;font-weight:600;border-left:1px solid var(--line);padding-left:12px;color:var(--muted)}
+.login-brand .sheet-x {margin-left:auto}
+.login-panel {text-align:center}
+.login-panel h2 {margin:7px 0 10px;font-size:23px}
+.login-panel p {color:var(--muted);font-size:14px}
+.login-art {height:138px;margin:6px 0 8px;position:relative;display:grid;place-items:center;isolation:isolate}
+.login-art::before {content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 56% 105%,#e5edd8 0 1px,transparent 1px 17px);mask-image:radial-gradient(ellipse,black 12%,transparent 70%)}
+.login-wallet {text-align:left;gap:12px;background:#f5f6f4;border-radius:10px;min-height:76px;margin:24px 0 16px;padding:12px 14px;font-weight:600}
+.login-wallet>span,.login-wallet>button {width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.login-wallet>span {background:white;border:1px solid var(--line)}
+.login-wallet>button {margin-left:auto;color:var(--muted)}
+.login-wallet>button:hover {background:var(--subtle)}
+.login-address {font-weight:400;color:var(--muted);gap:6px;padding:2px 0}
+.login-panel>.primary {width:100%;min-height:50px;font-size:16px}
+.login-panel small {gap:5px;justify-content:center;margin-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:600px) {
+  #sheet,#management-sheet.login {padding-inline:18px}
+  #management-sheet:not(.login) {--mg-edge:16px}
+  #management-sheet>.sheet-x {width:32px;height:32px;top:-44px}
+  .manager-heading {padding-bottom:3px}
+  .manager-heading h2 {font-size:clamp(16px,4.9vw,19px)}
+  .manager-heading .coin-picker summary {gap:4px;padding-inline:3px;font-size:13px}
+  .dialog-buttons>* {min-height:48px}
+  .login-panel p {font-size:13px}
+}
+@media(max-width:360px) {
+  .login-brand {gap:8px}
+  .login-brand span {padding-left:8px}
+  .login-brand img {width:90px}
+  .login-wallet {gap:8px;padding:10px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  dialog[data-sheet=open] {animation:sheet-up 270ms cubic-bezier(.2,.78,.25,1)}
+  #management-sheet.login[data-sheet=open] {animation:login-in 175ms ease-out}
+  dialog[data-sheet=open]::backdrop {animation:shade-in 205ms ease-out}
+  dialog[data-sheet=closing]::backdrop {animation:shade-in 185ms ease-in reverse forwards}
+}
+@keyframes sheet-up {from{transform:translateY(100%)}to{transform:none}}
+@keyframes login-in {from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes shade-in {from{opacity:0}to{opacity:1}}
+
+#mobile-navigation {display:none}
+@media(max-width:800px) {
+  :root {--bar:60px}
+  .top-inner {grid-template-rows:var(--bar)}
+  #navigation {display:none}
+  #mobile-navigation {
+    position:fixed;z-index:7;inset:auto 0 calc(10px + env(safe-area-inset-bottom));margin:auto;
+    display:grid;grid-template-columns:repeat(4,1fr);width:min(calc(100% - 24px),470px);padding:5px;
+    border-radius:36px;background:#ffffffed;border:1px solid #e1e3df;box-shadow:0 3px 12px #22281d14;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+  }
+  #mobile-navigation a {display:grid;place-items:center;align-content:center;gap:4px;font-size:11px;border-radius:30px;min-height:54px}
+  #mobile-navigation a.chosen {font-weight:600;background:#eaf4cf}
+  body:has(dialog[open]) #mobile-navigation {display:none}
+  body:has(#mobile-navigation:not([hidden])) footer {padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  body:has(#mobile-navigation:not([hidden]))>#message {bottom:calc(90px + env(safe-area-inset-bottom))}
+  .manage-link span {display:none}
+  .manage-link {padding:9px}
+}
+.balances .pill {margin-left:auto;font-size:12px;background:transparent;padding:0}
+.balances .pill.joined {background:var(--selected);padding:1px 7px}
+.mc-console .mc-save .mc-primary:disabled {background:#f4f5f3;color:#92958f;opacity:1}
+@media(max-width:800px) {
+  :root {scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .price-caption {font-size:11px}
+}
+
+.mc-console {
+  --mc-soft: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --mc-pad: clamp(16px, 2.1vw, 28px);
+  min-width:0;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.mc-console :where(h3,h4) {color:var(--text);font-size:16px;font-weight:650;line-height:1.45}
+.mc-console h3 {font-size:16px}
+.mc-console p {font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65}
+.mc-console :is(.mc-row,.mc-inline,.mc-btn,.mc-toggle,.mc-address,.mc-check,.mc-stepper,.mc-pages,.mc-save) {
+  display:flex;align-items:center;gap:8px;
+}
+.mc-console :is(.mc-row,.mc-inline,.mc-save) {flex-wrap:wrap}
+.mc-console .mc-row {justify-content:space-between}
+.mc-console .mc-context {padding:12px 0 16px;color:var(--muted);font-size:13px}
+.mc-console .mc-inline {gap:12px}
+.mc-console .mc-btn {
+  background:var(--mc-soft);border:0;border-radius:10px;min-height:40px;padding:8px 16px;
+  justify-content:center;color:var(--text);font-size:14px;font-weight:550;white-space:nowrap;
+}
+.mc-console :is(.mc-btn,.mc-stepper button,.mc-toggle):hover:enabled {filter:brightness(.96)}
+.mc-console :is(button,input):disabled {opacity:.53;cursor:default}
+.mc-console .mc-primary {background:var(--accent);color:#202a0e}
+.mc-console .mc-link {background:none;color:var(--deep);padding-inline:0}
+.mc-console .mc-danger,.mc-console .mc-error {color:#b03238}
+.mc-console .mc-destructive {background:#b03238;color:#fff}
+.mc-console .mc-error:empty {display:none}
+.mc-console .mc-address {font-size:13px;min-height:32px;padding:0;border:0;background:none;color:var(--text);gap:5px}
+.mc-console .mc-address svg {color:var(--muted);width:15px}
+.mc-console :is(.mc-address,.mc-link):hover {text-decoration:underline;text-underline-offset:4px}
+.mc-console button:focus-visible {outline:2px solid var(--deep);outline-offset:2px}
+.mc-tabs {
+  position:relative;display:flex;gap:clamp(16px,2.5vw,32px);
+  overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)
+}
+.mc-tabs::-webkit-scrollbar {display:none}
+.mc-tabs.mc-left {--mc-start:transparent}
+.mc-tabs.mc-right {--mc-end:transparent}
+.mc-tabs:is(.mc-left,.mc-right) {
+  mask-image:linear-gradient(90deg,var(--mc-start,black),black 22px,black calc(100% - 22px),var(--mc-end,black))
+}
+.mc-tabs button {
+  position:relative;flex:none;border:0;background:none;color:var(--muted);padding:13px 0;
+  font-size:15px;font-weight:550;white-space:nowrap;
+}
+.mc-tabs button:is(:hover,[aria-pressed=true]) {color:var(--text)}
+.mc-tabs button[aria-pressed=true]::after {
+  content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent);border-radius:4px;
+}
+.mc-console .mc-tabs button:focus-visible {outline-offset:-2px}
+.mc-console input:not([type=checkbox]),.mc-console .mc-toggle {
+  width:100%;min-width:0;min-height:44px;padding:9px 12px;color:var(--text);
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;
+}
+.mc-console input[type=number] {appearance:textfield}
+.mc-console input[type=number]::-webkit-inner-spin-button {appearance:none}
+.mc-console input:not([type=checkbox]):focus {border-color:var(--deep);outline:1px solid var(--deep)}
+.mc-console input:disabled,.mc-console .mc-toggle:disabled {background:var(--mc-soft)}
+.mc-console :where(label,.mc-ticket .mc-grid>div>span) {display:block;color:var(--muted);font-size:13px}
+.mc-console .mc-check {cursor:pointer}
+.mc-check input {width:16px;height:16px;margin:0;accent-color:var(--deep)}
+.mc-amount {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:8px}
+.mc-amount input {grid-area:1 / 1 / auto / -1}
+.mc-console .mc-amount input {padding-right:74px}
+.mc-amount span {grid-area:1/2;padding-right:13px;color:var(--muted);pointer-events:none;font-size:13px}
+.mc-console .mc-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--mc-pad);margin-top:14px}
+.mc-ticket {border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:14px}
+.mc-toggle {justify-content:space-between;margin-top:8px}
+.mc-toggle span {width:40px;border-radius:30px;background:var(--line);padding:3px}
+.mc-toggle span::before {content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--muted)}
+.mc-toggle[aria-checked=true] span {background:var(--accent)}
+.mc-toggle[aria-checked=true] span::before {background:#273213;transform:translateX(16px)}
+.mc-task {min-width:0}
+.mc-task h4 {overflow-wrap:anywhere;flex:1;min-width:80px}
+.mc-console .mc-stepper {gap:0;flex:none;border-radius:9px;background:var(--mc-soft)}
+.mc-stepper button {display:grid;place-items:center;width:34px;height:36px;border:0;border-radius:9px;color:var(--text);background:var(--mc-soft)}
+.mc-stepper span {min-width:34px;text-align:center;font-size:13px}
+.mc-tiers {margin-top:8px}
+.mc-tiers>div {display:grid;grid-template-columns:34px repeat(2,minmax(0,1fr));gap:8px;align-items:center;padding-block:4px}
+.mc-tiers>div:first-child {color:var(--muted);padding-block:8px;font-size:12px}
+.mc-tiers>div:first-child span:not(:first-child) {text-align:right;overflow-wrap:anywhere}
+.mc-tiers strong {font-size:13px;font-weight:600;color:var(--deep)}
+.mc-console .mc-tiers input {text-align:right;padding:8px;min-height:40px}
+.mc-task>label {margin-top:12px}
+.mc-console .mc-save {
+  position:sticky;bottom:0;justify-content:flex-end;z-index:2;gap:10px;
+  margin:16px 0 0;padding:12px 0;
+  background:var(--surface);border-top:1px solid var(--line);
+}
+.mc-console .mc-save .mc-error {margin-right:auto;font-size:13px}
+.mc-save .mc-btn {min-width:100px}
+.mc-pools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--mc-pad);margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.mc-pools article {min-width:0;display:flex;flex-direction:column}
+.mc-pools article+article {border-left:1px solid var(--line);padding-left:var(--mc-pad)}
+.mc-pools strong {display:block;font-size:clamp(24px,2.5vw,34px);font-weight:600;overflow-wrap:anywhere;margin-block:10px 16px;line-height:1.2}
+.mc-pools small {font-size:15px;color:var(--muted);font-weight:500}
+.mc-console dl {display:grid;gap:10px;margin:0}
+.mc-console dl div {display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mc-console dt {color:var(--muted);overflow-wrap:anywhere}
+.mc-console dd {margin:0;font-weight:550;text-align:right;overflow-wrap:anywhere}
+.mc-console .mc-pool-actions {margin-top:auto;padding-top:16px}
+.mc-console .mc-pool-actions .mc-btn {font-size:13px;min-height:36px}
+.mc-console .mc-ledger-head {margin-bottom:12px;gap:12px}
+.mc-ledger-head h3 span {font-weight:400;color:var(--muted);font-size:14px}
+.mc-filters {display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.mc-filters button {font-size:13px;color:var(--muted);padding:7px 12px;border-radius:8px;border:0;background:transparent}
+.mc-filters button:hover {background:var(--mc-soft)}
+.mc-filters button[aria-pressed=true] {background:var(--selected);color:var(--deep);font-weight:600}
+.mc-search {position:relative;flex:1;min-width:0}
+.mc-search svg {position:absolute;left:11px;top:50%;transform:translateY(-50%)}
+.mc-console .mc-search input {min-height:40px;padding-left:35px}
+.mc-table {overflow-x:auto}
+.mc-table table {border-collapse:collapse;text-align:left;width:100%}
+.mc-table :is(td,th) {padding:10px 12px;font-size:14px;border-bottom:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.mc-table th {background:var(--bg);color:var(--muted);font-weight:500;font-size:13px}
+.mc-table :is(td,th):last-child {text-align:right}
+.mc-table .mc-empty {text-align:center;padding:44px 0}
+.mc-console .mc-pages {justify-content:flex-end}
+.mc-pages:not(:empty) {margin-top:18px}
+.mc-access .mc-auth {display:flex;align-items:center;gap:8px;max-width:620px;margin-block:18px}
+.mc-auth .mc-btn {min-height:44px}
+.mc-list {max-width:620px}
+.mc-list .mc-row {border-top:1px solid var(--line);padding:6px 0}
+.mc-delete {margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.mc-unavailable {display:grid;justify-items:center;gap:12px;padding:52px 0 28px;text-align:center}
+dialog.mc-dialog {
+  color:var(--text);background:var(--surface);border:0;border-radius:20px 20px 0 0;
+  width:min(480px,100%);max-width:100%;padding:0 24px calc(24px + env(safe-area-inset-bottom));
+  margin:auto auto 0;max-height:90dvh;overflow:auto;overscroll-behavior:contain
+}
+.mc-dialog form>.mc-row {margin-bottom:16px}
+.mc-dialog h3 {font-size:19px}
+.mc-dialog .mc-row button {display:grid;place-items:center;color:var(--muted);background:none;border:0;padding:8px}
+.mc-dialog form>.mc-inline {margin-top:22px;justify-content:flex-end}
+.mc-dialog form>.mc-inline button {flex:1;min-height:44px}
+.mc-dialog code {display:block;overflow-wrap:anywhere;margin-block:12px}
+.mc-dialog form>label,.mc-dialog dl {margin-block:16px 8px}
+.mc-dialog input {margin-bottom:4px}
+@media(max-width:980px){
+  .mc-tasks .mc-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mc-console .mc-pool-actions {gap:10px}
+  .mc-console .mc-pool-actions .mc-btn:not(.mc-link) {padding-inline:10px}
+}
+@media(max-width:720px){
+  .mc-console,.mc-console .mc-grid {--mc-pad:16px}
+  .mc-tabs button {font-size:14px}
+  .mc-editor :is(input,button) {scroll-margin-block:120px 96px}
+  .mc-console .mc-grid,.mc-pools {grid-template-columns:minmax(0,1fr);gap:16px}
+  .mc-console .mc-context {padding:12px 0 18px}
+  .mc-console .mc-context .mc-inline:has(.mc-btn) {width:100%;justify-content:space-between}
+  .mc-console .mc-task+.mc-task,.mc-pools article+article {border-left:0;padding:16px 0 0;border-top:1px solid var(--line)}
+  .mc-pools strong {margin-block:8px 10px}
+  .mc-console .mc-pool-actions {padding-top:10px}
+  .mc-console .mc-pool-actions .mc-btn {min-height:40px}
+  .mc-filters button {padding:8px;font-size:12px}
+  dialog.mc-dialog {padding-inline:18px}
+  .mc-console .mc-ledger-head>.mc-inline {width:100%;flex-wrap:nowrap}
+  .mc-console .mc-save {padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .mc-save .mc-btn {flex:1;min-height:44px}
+  .mc-save .mc-error {flex-basis:100%}
+  .mc-console input:not([type=checkbox]) {font-size:16px}
+  .mc-console .mc-btn {padding-inline:12px}
+  .mc-console .mc-link {padding-inline:0}
+  .mc-table thead {display:none}
+  .mc-table :is(table,tbody,tr) {display:block}
+  .mc-table tr {padding:10px 0;border-top:1px solid var(--line)}
+  .mc-table td {display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;white-space:normal;overflow-wrap:anywhere;border:0;padding:4px 0}
+  .mc-table td::before {content:attr(data-label);font-size:13px;color:var(--muted);flex:none}
+}
+
+.c2c {margin:28px auto 0;max-width:1080px}
+.c2c-back,.c2c h1,.c2c .record-line strong {display:flex;align-items:center;gap:8px}
+.c2c-back {width:fit-content;color:var(--muted);min-height:36px}
+.c2c-back:hover {color:var(--deep)}
+.c2c h1 {font-size:32px;gap:12px;margin:12px 0 6px}
+.c2c .record-line {margin:24px 0 14px}
+.c2c-quotes {padding:0 var(--gap)}
+.c2c-quotes article {display:grid;grid-template-columns:1fr 1fr 1.3fr auto;align-items:center;gap:12px;padding:22px 0}
+.c2c-quotes article+article {border-top:1px solid var(--line)}
+.c2c-quotes h3 {font-size:16px}
+.c2c-quotes span {display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.c2c-quotes b {font:600 22px/1.2 var(--numeric)}
+.c2c-quotes button {min-width:108px}
+@media (max-width:660px) {
+  .c2c {margin-top:12px}
+  .c2c h1 {font-size:26px}
+  .c2c .record-line {margin-top:16px}
+  .c2c-quotes article {grid-template-columns:1fr auto;gap:6px 10px;padding:18px 0}
+  .c2c-quotes h3 {font-size:14px}
+  .c2c-quotes article div {grid-column:1}
+  .c2c-quotes article div:last-of-type {font-size:12px;color:var(--muted)}
+  .c2c-quotes span {display:inline;margin-right:6px;font-size:12px}
+  .c2c-quotes b {font-size:20px}
+  .c2c-quotes button {grid-column:2;grid-row:1/4;min-width:0;padding-inline:12px}
+}
+</style></head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="趣味mini币首页"><img src="./assets/fufuture.svg" alt="Fufuture"><span>Mini</span></a>
+      <nav id="navigation" aria-label="主导航" hidden></nav>
+      <div id="tools"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="overview" class="hero">
+      <div class="intro">
+        <div id="live" class="live">进行中</div>
+        <h1>趣味mini币</h1>
+        <p id="tagline">交易或邀请好友，赚取 mini 币并兑换 FU。</p>
+        <a class="guide" href="#rules">了解如何参与 <svg aria-hidden="true"><use href="./assets/icons.svg#ArrowDown"/></svg></a>
+      </div>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="./assets/mini-hd-still.webp">
+        <img src="./assets/mini-hd.webp" width="1024" height="768" fetchpriority="high" alt="">
+      </picture>
+    </section>
+    <div id="toolbar"></div>
+    <div id="persistence" hidden>浏览器暂时无法保存数据，关闭页面后演示记录会丢失。</div>
+    <div id="content"><div class="loading" role="status">正在载入活动…</div></div>
+    <footer><span>趣味mini币</span><span id="footnote"></span></footer>
+  </main>
+  <nav id="mobile-navigation" aria-label="活动导航" hidden></nav>
+  <dialog id="management-sheet" aria-labelledby="management-title"></dialog>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="message" role="status" hidden></div>
+<script>(()=>{var ye="0x199b00000000000000000000000000000000ca7c",V=Object.freeze({total:"累计交易量",daily:"日交易量",invite:"有效邀请人数"}),Vt=864e5,j=e=>new Date(e+8*36e5).toISOString().slice(0,19).replace("T"," "),m=e=>e.toLocaleString("en-US",{maximumFractionDigits:6}),ft=e=>j(e).slice(0,10),xe=1e6,ue=e=>Math.round(e*xe),K=e=>Number.isFinite(e)&&e>0&&e<=1e9&&ue(e)/xe===e,_e=e=>typeof e=="string"&&/^0x[0-9a-f]{40}$/i.test(e),se=(e,t)=>e?.toLowerCase()===t?.toLowerCase();function w(e,t){if(!e)throw new Error(t)}function z(e,t){let n=ue(e)+ue(t);return w(Number.isSafeInteger(n),"数额超出支持范围"),n/xe}function Ae(e,t,n=Date.now()){w(["FU","USDT"].includes(e)&&["ticket","free"].includes(t),"请选择有效的活动和币种");let r=[{threshold:1e4,reward:1},{threshold:1e5,reward:10}],s=t==="ticket";return De({mode:t,coin:e,created:n,deleted:!1,paused:!1,managers:[ye],config:{price:s?10:0,days:s?7:null,repeat:s,inviteVolume:1e4,tasks:{total:r,daily:structuredClone(r),invite:[{threshold:1,reward:1},{threshold:10,reward:10}]},custom:{}},targetPool:5e4,miniPool:1e5,initialPool:1e5,halvings:0,users:{},tickets:[],grants:[],swaps:[],poolLog:[]})}function Ee(e){if(!e||!e.tasks||typeof e.tasks!="object"||Array.isArray(e.tasks))return"请设置任务";let{price:t,days:n,repeat:r,inviteVolume:s,tasks:a,custom:c={}}=e;if(t!==0&&!K(t))return"门票价格须为非负数，最多六位小数";if(n!==null&&(!Number.isInteger(n)||n<=0||n>36500))return"请输入 1 至 36500 天的有效期";if(typeof r!="boolean")return"请选择是否允许重复购买";if(n===null&&r)return"不限期门票不可重复购买";if(!c||typeof c!="object"||Array.isArray(c))return"请核对自定义任务";let i=new Set(Object.values(V));for(let[d,o]of Object.entries(c)){if(!/^[a-z][a-z0-9_-]{0,63}$/i.test(d)||d in V)return"任务编号无效";if(typeof o!="string"||!o.trim()||o.length>60||/[<>]/.test(o))return"请填写有效的任务名称，最多 60 字";if(i.has(o.trim()))return"任务名称不能重复";i.add(o.trim())}let l=[...Object.keys(V),...Object.keys(c)];if(l.some(d=>!Array.isArray(a[d]))||Object.keys(a).some(d=>!l.includes(d)))return"任务名称和等级配置不一致";if(!l.some(d=>a[d].length))return"请至少启用一项任务";if(a.invite.length&&!K(s))return"请设置有效邀请的交易量门槛";for(let d of l){let o=0;for(let p of a[d]){if(!K(p?.threshold)||!K(p.reward))return"任务门槛和奖励须大于零，最多六位小数";if(d==="invite"&&!Number.isInteger(p.threshold))return"邀请人数须为正整数";if(p.threshold<=o)return"任务门槛须逐级递增";o=p.threshold}}return""}function oe(e,t,n=Date.now()){let r=ft(n),s=e.users[t?.toLowerCase()];return s?r===s.today?s:{...s,daily:0,today:r}:{wallet:1e3,balance:0,total:0,daily:0,today:r,referrals:[],referralVolumes:{},custom:{}}}function Z(e,t){return e.tickets.find(n=>se(n.address,t))}function ae(e,t,n=Date.now()){if(e.deleted||!t)return!1;if(e.mode==="free")return!0;let r=Z(e,t);return!!r&&(r.expires===null||n<r.expires)}function Se(e,t){return e.grants.reduce((n,r)=>se(r.address,t)&&r.claimed===null?z(n,r.amount):n,0)}function Pe(e,t,n=Date.now()){if(e.deleted)return"活动已删除";if(!t)return"请先连接演示钱包";if(e.mode!=="ticket"||ae(e,t,n))return"已参加活动";if(e.paused)return"已暂停购票";if(Z(e,t)){if(!e.config.repeat)return"不可重复购买";if(Se(e,t)>0)return"请先领取上期奖励"}return oe(e,t,n).wallet<e.config.price?"余额不足":""}function Ue(e,t,n,r=Date.now()){let s=oe(e,t,r);return n==="total"||n==="daily"?s[n]:n==="invite"?[...s.referrals,...Object.values(s.referralVolumes)].filter(c=>c>=e.config.inviteVolume).length:s.custom[n]??0}function ze(e,t,n,r,s=Date.now()){let a=e.tickets.filter(i=>se(i.address,t)).length,c=e.config.tasks[n].findIndex(i=>i.threshold===r)+1;return[t.toLowerCase(),a,n,n==="daily"?ft(s):"","L"+c].join("/")}function pe(e,t){if(!K(t)||e.targetPool<=0||e.miniPool<=0)return 0;let n=BigInt(ue(t)),r=BigInt(ue(e.targetPool))*n/(BigInt(ue(e.miniPool))+n);return Number(r)/xe}function De(e){if(e.burnPool??=0,!e.priceHistory?.length){let t=e.poolLog[0]?.time??e.created;e.priceHistory=[{time:t,price:pe(e,1)}]}if(e.grantKeyVersion!==2){for(let t of e.grants){if(typeof t.key!="string"||!t.key.endsWith("/"+t.threshold))continue;let n=e.config.tasks[t.task]?.findIndex(r=>r.threshold===t.threshold);n>=0&&(t.key=t.key.slice(0,t.key.lastIndexOf("/")+1)+"L"+(n+1))}e.grantKeyVersion=2}return e}function It(e,t){let n=pe(e,1);e.priceHistory.at(-1).price!==n&&(e.priceHistory.push({time:t,price:n}),e.priceHistory.length>120&&e.priceHistory.shift())}function He(e,t){return Math.round(ue(t.reward)/2**e.halvings)/xe}function ge(e,t,n,r,s,a){if(!s)return;let c=r+"Pool";if(w(e[c]+s>=0,r==="burn"?"销毁池余额不足":"基础池余额不足"),e[c]=z(e[c],s),e.poolLog.unshift({time:n,address:t,pool:r,amount:s,kind:a}),r==="mini"&&s<0)for(;e.halvings<20&&e.miniPool<=e.initialPool/2**(e.halvings+1);)e.halvings++}function ht(e,t,n){let{tasks:r,custom:s}=e.config,a=new Set(e.grants.map(c=>c.key));for(let c of[...Object.keys(V),...Object.keys(s)]){let i=Ue(e,t,c,n);for(let l of r[c]){let{threshold:d}=l;if(i<d)break;let o=ze(e,t,c,d,n);if(a.has(o))continue;let p=He(e,l);if(!p||p>e.miniPool)continue;let u=V[c]??s[c];e.grants.unshift({key:o,address:t,task:c,taskName:u,threshold:d,amount:p,time:n,claimed:null}),ge(e,t,n,"mini",-p,"任务奖励")}}}function We(e,t){for(let n of Object.keys(e.users))ae(e,n,t)&&ht(e,n,t)}function Bt(e,t,n,r){let s=oe(e,n,r);switch(e.users[n]=s,t.type){case"buy":{let a=Pe(e,n,r);w(!a,a);let{days:c,price:i}=e.config;e.tickets.unshift({address:n,time:r,price:i,expires:c===null?null:r+c*Vt}),s.wallet=z(s.wallet,-i),ge(e,n,r,"target",i,"入园门票"),Object.assign(s,{total:0,daily:0,referrals:[],referralVolumes:{},custom:{}});break}case"earn":case"invite":case"referralProgress":case"custom":{if(t.type==="referralProgress"&&!ae(e,n,r))return;if(w(ae(e,n,r),"请先入园参与活动"),t.type==="custom")w(Object.hasOwn(e.config.custom,t.task)&&e.config.tasks[t.task].length,"该任务未启用"),w(K(t.amount),"请输入有效的任务进度"),s.custom[t.task]=z(s.custom[t.task]??0,t.amount);else if(w(K(t.volume),"请输入大于 0 的交易量"),t.type==="earn")s.total=z(s.total,t.volume),s.daily=z(s.daily,t.volume);else if(t.type==="invite")s.referrals.push(t.volume);else{w(_e(t.friend)&&!se(n,t.friend),"邀请地址无效");let a=t.friend.toLowerCase();s.referralVolumes[a]=z(s.referralVolumes[a]??0,t.volume)}ht(e,n,r);break}case"claim":{let a=Se(e,n);w(a>0,"暂无可领取奖励");for(let c of e.grants)se(c.address,n)&&c.claimed===null&&(c.claimed=r);s.balance=z(s.balance,a);break}case"sell":{let{quantity:a}=t;w(K(a),"请输入有效兑换数量"),w(a<=s.balance,"余额不足");let c=pe(e,a);w(c>0&&c<e.targetPool,"无法兑换，请核对基础池余额和兑换数量"),ge(e,n,r,"target",-c,"兑换支出"),ge(e,n,r,"burn",a,"兑换销毁"),s.balance=z(s.balance,-a),s.wallet=z(s.wallet,c),e.swaps.unshift({address:n,time:r,quantity:a,received:c});break}default:throw new Error("未知操作")}}function bt(e,t,n,r=Date.now()){w(_e(n?.address),"请先连接演示钱包"),w(typeof t?.type=="string","无效操作");let s=n.address.toLowerCase(),a=n.role==="admin",c=a||n.role==="manager"&&e.managers.some(l=>se(l,s));if(["authorize","adjust","delete","restore"].includes(t.type)&&w(a,"仅超级管理员可执行此操作"),["configure","pause","fund"].includes(t.type)&&w(c,"无管理权限"),t.type==="restore")return w(e.deleted,"当前活动已启用"),Ae(e.coin,e.mode,r);w(!e.deleted,"活动已删除");let i=De(structuredClone(e));switch(t.type){case"authorize":{w(_e(t.address)&&typeof t.enabled=="boolean","请填写有效的钱包地址");let l=t.address.toLowerCase(),d=i.managers.some(o=>se(o,l));t.enabled&&!d&&i.managers.push(l),t.enabled||(i.managers=i.managers.filter(o=>!se(o,l)));break}case"adjust":{w(["target","mini","burn"].includes(t.pool)&&typeof t.amount=="number"&&K(Math.abs(t.amount)),"请输入有效的划转数量"),w(t.pool!=="burn"||t.amount<0,"销毁池仅接收用户兑换的 mini 币"),ge(i,s,r,t.pool,t.amount,t.amount>0?"管理员转入":"清算转出"),t.pool==="mini"&&t.amount>0&&We(i,r);break}case"delete":i.deleted=!0;break;case"configure":{let l=Ee(t.config);w(!l,l),i.config=structuredClone({custom:{},...t.config}),i.mode==="free"&&Object.assign(i.config,{price:0,days:null,repeat:!1}),We(i,r);break}case"pause":w(i.mode==="ticket","无门票活动无需暂停购票"),i.paused=!i.paused;break;case"fund":{let{pool:l="target"}=t;w(l==="target"||l==="mini","只可补充目标币种基础池和 mini 币基础池"),w(K(t.amount),"请输入大于 0 的数量"),ge(i,s,r,l,t.amount,a?"管理员转入":"项目方转入"),l==="mini"&&We(i,r);break}default:w(n.role==="user","请切换到用户身份"),Bt(i,t,s,r)}return It(i,r),i}var ie=document.querySelector('[name="mini-backend"]').content==="server",Ke=new Map,Ye="mini-coin:v1:",gt=new Set;function Je(e){gt.add(e),document.getElementById("persistence").hidden=!1}function Ge(e){if(Ke.has(e))return Ke.get(e);try{return localStorage.getItem(Ye+e)}catch{return Je(e),null}}function Xe(e,t){if(!gt.has(e))try{localStorage.setItem(Ye+e,t);return}catch{Je(e)}Ke.set(e,t)}function Ft(e,t,n){let r=Ge(e);if(r===null)return null;try{let s=JSON.parse(r),a=s.state;if(a.coin===t&&a.mode===n&&a.config?.tasks&&a.users&&[a.tickets,a.grants,a.swaps,a.managers,a.poolLog].every(Array.isArray))return s.revision??=0,s.offset??=0,s}catch{}return Je(e),null}function O(){return Ge("wallet")==="connected"}function Qe(e){Xe("wallet",e?"connected":"disconnected")}function Wt(){let e=Ge("address");if(!/^0x[\da-f]{40}$/.test(e)){let t=crypto.getRandomValues(new Uint8Array(20));e="0x"+Array.from(t,n=>n.toString(16).padStart(2,"0")).join(""),Xe("address",e)}return e}function _t({mode:e,coin:t,role:n},r,s){let a=e+":"+t,c={user:Wt(),manager:ye,admin:"0x0000000000000000000000000000000000000001"},i={role:n,address:c[n]},l=Date.now(),d=Ft(a,t,e),o=d||{state:Ae(t,e,l),offset:0,revision:0},p=!d||o.state.burnPool==null||!o.state.priceHistory?.length||o.state.grantKeyVersion!==2;if(De(o.state),n==="manager"&&o.state.managers.includes(c.user)&&(i.address=c.user),r){if(s!==o.revision)throw new Error("活动已更新，请刷新后重试");let u=l+o.offset;if(r.type==="reset"&&n==="admin")o.state=Ae(t,e,l),o.offset=0;else if(r.type==="tomorrow"&&n==="user")o.offset+=864e5;else if(r.type==="expire"&&n==="user"){let f=Z(o.state,i.address)?.expires;if(!f||f<=u)throw new Error("当前没有限时门票");o.offset=f-l}else o.state=bt(o.state,r,i,u);o.revision++}return(r||p)&&Xe(a,JSON.stringify(o)),{state:o.state,actor:i,now:l+o.offset,revision:o.revision}}async function Le(e,t,n){if(!ie){let i=!1,l=()=>(i=!0,_t(e,t,n));try{return navigator.locks?await navigator.locks.request(Ye+"session",l):l()}catch(d){if(i||!["SecurityError","NotAllowedError"].includes(d.name))throw d;return l()}}let r=new URLSearchParams(e),s=new URLSearchParams(location.search).get("ref");!t&&s&&e.role==="user"&&r.set("ref",s);let a=await fetch("./api/session?"+r,t?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:t,revision:n})}:{cache:"no-store"}),c=await a.json();if(!a.ok)throw new Error(c.error||"活动加载失败，请刷新后重试");return c}var Oe=new WeakMap,yt=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function qe(e,t=()=>N(e)){if(e.open)return;let n=new AbortController,{signal:r}=n,s={controller:n};Oe.set(e,s),e.dataset.sheet="open",e.style.removeProperty("translate"),e.showModal(),e.scrollTop=0;let a=o=>{let{top:p,bottom:u,left:f,right:k}=e.getBoundingClientRect();return o.target===e&&(o.clientY<p||o.clientY>u||o.clientX<f||o.clientX>k)};function c(){!s.closing&&!e.querySelector("form[aria-busy=true]")&&t()}e.addEventListener("cancel",o=>{o.target===e&&(o.preventDefault(),c())},{signal:r});let i,l;e.addEventListener("pointerdown",o=>{!o.isPrimary||o.button!==0||o.target.closest("dialog")!==e||(l=a(o),!(!o.target.closest(".sheet-handle, [data-sheet-drag]")||o.target.closest("button,a,summary"))&&(i={id:o.pointerId,y:o.clientY,time:o.timeStamp},e.setPointerCapture(o.pointerId)))},{signal:r}),e.addEventListener("pointermove",o=>{i?.id===o.pointerId&&(e.style.translate="0 "+Math.max(0,o.clientY-i.y)+"px")},{signal:r});function d(o){if(l&&o.type==="pointerup"&&a(o)&&c(),l=!1,i?.id!==o.pointerId)return;let p=o.clientY-i.y,u=p/Math.max(1,o.timeStamp-i.time);i=null,o.type==="pointerup"&&(p>Math.min(125,e.offsetHeight*.26)||p>36&&u>.6)&&c(),s.closing||(!yt()&&p>0&&e.animate([{translate:"0 "+p+"px"},{translate:"none"}],{duration:160,easing:"ease-out"}),e.style.removeProperty("translate"))}e.addEventListener("pointerup",d,{signal:r}),e.addEventListener("pointercancel",d,{signal:r}),e.addEventListener("close",()=>{n.abort(),Oe.get(e)===s&&Oe.delete(e)},{signal:r,once:!0})}async function N(e){if(!e?.open)return;let t=Oe.get(e);return t?(t.closing||(t.closing=(async()=>{if(e.dataset.sheet="closing",!yt()&&e.isConnected){let n=e.classList.contains("login"),r=n?[{opacity:1,scale:1},{opacity:0,scale:.97}]:[{translate:getComputedStyle(e).translate},{translate:"0 105%"}];await e.animate(r,{duration:185,easing:n?"ease-out":"cubic-bezier(.45,0,.9,.6)",fill:"forwards"}).finished.catch(()=>{})}e.open&&e.close();for(let n of e.getAnimations())n.cancel();e.style.removeProperty("translate"),delete e.dataset.sheet})()),t.closing):e.close()}function vt(e,t=!1){let n=e.map(u=>u.price),r=Math.min(...n),s=Math.max(...n),a=360,c=t?145:82,i=t?"chart-fill":"spark-fill",l=e.map(({price:u},f)=>[e.length===1?a:+(a*f/(e.length-1)).toFixed(2),r===s?c/2:+(8+(c-16)*(s-u)/(s-r)).toFixed(2)]),[d,o]=l.at(e[0].quantity?0:-1),p=e.length===1?"M0 "+o+" H"+a:"M"+l.join(" L");return`<div class="price-plot">
+    <svg aria-hidden="true" viewBox="0 0 ${a} ${c}" preserveAspectRatio="none">
+      <defs><linearGradient id="${i}" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </linearGradient></defs>
+      <path d="${p} V${c} H0 Z" fill="url(#${i})"/>
+      <path d="${p}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none" ${e.length===1?'stroke-dasharray="5 4"':""}/>
+    </svg>
+    <span class="price-marker" style="left:${d/a*100}%;top:${o/c*100}%"></span>
+    ${t?'<span class="price-guide"></span>':""}
+  </div>`}function $t(e){let t=Math.max(1,Math.min(2e7,Math.round(e.miniPool/100)));return Array.from({length:51},(n,r)=>{let s=t===1?r+1:r*t||1;return{quantity:s,price:pe(e,s)/s}})}function kt(e,t){let n=e.priceHistory;return`<button type="button" data-do="price" class="price-preview" aria-haspopup="dialog" aria-label="查看 mini${e.coin} 兑换价格走势">
+    <span class="price-heading">兑换价格 ${t}</span>
+    <strong>${m(n.at(-1).price)} ${e.coin}</strong>
+    ${vt(n.length===1?$t(e):n.slice(-30))}
+    <span class="price-caption">${n.length===1?"卖出量与单价试算":"每 1 mini"+e.coin}</span>
+  </button>`}function wt(e,t,n){let{priceHistory:r,coin:s,targetPool:a,miniPool:c,burnPool:i}=e,l="mini"+s;t("兑换价格",`
+    <div class="chart-tabs"><button type="button" aria-pressed="true">价格走势</button>
+      <button type="button" aria-pressed="false">按卖出量试算</button></div>
+    <section id="price-detail"></section>
+    ${n([["目标币种基础池",m(a)+" "+s],["mini 币基础池",m(c)+" "+l],["销毁池",m(i)+" "+l]])}`);let d=document.getElementById("price-detail"),o=d.previousElementSibling.querySelectorAll("button");function p(u){o.forEach((b,h)=>b.setAttribute("aria-pressed",h===Number(u)));let f=u?$t(e):r,k=b=>u?m(b.quantity)+" "+l:j(b.time).slice(5);d.innerHTML=`<div class="chart-readout"><b></b><span></span></div>
+      ${vt(f,!0)}
+      <div class="chart-axis"><span>${f.length===1?"":k(f[0])}</span><span>${k(f.at(-1))}</span></div>
+      <p class="help">${u?"横轴为卖出数量，纵轴为每枚的平均兑换单价。按当前基础池试算。":f.length===1?"当前仅有一个报价，价格变动后将显示走势。":"按变动顺序记录每 1 "+l+" 的兑换报价，时间为北京时间。"}</p>`;let x=d.querySelector(".price-plot"),F=d.querySelector(".price-guide"),M=d.querySelector(".price-marker"),$=f.map(b=>b.price),y=Math.max(...$),E=Math.min(...$),U;function de(b){U=Math.max(0,Math.min(f.length-1,b));let h=f[U],v=m(h.price)+" "+s,T=(u?"卖出 ":"")+k(h);d.querySelector("b").textContent=v,d.querySelector(".chart-readout span").textContent=T,F.style.left=M.style.left=(f.length===1?100:U*100/(f.length-1))+"%",M.style.top=(y===E?50:(8+129*(y-h.price)/(y-E))/145*100)+"%",x.setAttribute("aria-valuenow",U),x.setAttribute("aria-valuetext",T+"，单价 "+v)}x.tabIndex=0,x.setAttribute("role","slider"),x.setAttribute("aria-label",u?"按卖出量查看单价":"查看历史兑换价格"),x.setAttribute("aria-valuemin",0),x.setAttribute("aria-valuemax",f.length-1),x.onpointerdown=x.onpointermove=b=>{let h=x.getBoundingClientRect();de(Math.round((b.clientX-h.left)/h.width*(f.length-1)))},x.onkeydown=b=>{let h={ArrowLeft:U-1,ArrowRight:U+1,Home:0,End:f.length-1}[b.key];h!==void 0&&(b.preventDefault(),de(h))},de(u?0:f.length-1)}o.forEach((u,f)=>u.onclick=()=>p(f===1)),p(r.length===1)}var xt=[{name:"青松",min:10,max:500},{name:"远帆",min:50,max:2e3},{name:"星河",min:100,max:5e3}],St={FU:{buy:[.86,.87,.88],sell:[.85,.84,.83]},USDT:{buy:[7.12,7.13,7.14],sell:[7.11,7.1,7.09]}},qt=[],Ce=e=>e.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});function Lt(e){let t=qt.filter(r=>r.coin===e);if(!t.length)return'<p class="empty">暂无模拟订单</p>';let n=["时间（北京时间）","方向","报价方","单价（元）","数量（"+e+"）","总额（元）"];return`<div class="record-list"><table><thead><tr>${n.map(r=>`<th>${r}</th>`).join("")}</tr></thead>
+    <tbody>${t.map(r=>"<tr>"+[j(r.time),r.side,r.name,Ce(r.price),m(r.amount),Ce(r.value)].map((a,c)=>`<td data-title="${n[c]}">${a}</td>`).join("")+"</tr>").join("")}</tbody></table></div>`}function Ct(e,{coin:t,backURL:n,showModal:r}){let s="buy";e.innerHTML=`<section class="c2c" aria-labelledby="c2c-title">
+    <a data-route class="c2c-back"><svg class="ico" aria-hidden="true" width="16" height="16"><use href="./assets/icons.svg#ArrowLeft"/></svg>返回活动</a>
+    <h1 id="c2c-title">C2C 交易<span class="pill">模拟</span></h1>
+    <p class="help">报价仅用于试算，模拟订单不涉及收付款，也不计入活动余额和任务进度。</p>
+    <div class="record-line">
+      <div class="record-tabs" aria-label="交易方向">
+        <button data-side="buy" aria-pressed="true">买入</button>
+        <button data-side="sell" aria-pressed="false">卖出</button>
+      </div>
+      <strong><img src="./assets/${t==="FU"?"fu.svg":"usdt.png"}" width="22" height="22" alt="">${t} / CNY</strong>
+    </div>
+    <div class="paper c2c-quotes"></div>
+    <section class="block"><div class="line"><h2>模拟订单</h2><span>仅保留本次浏览记录</span></div>
+      <div class="c2c-orders">${Lt(t)}</div>
+    </section>
+  </section>`,e.querySelector(".c2c-back").href=n;let a=e.querySelector(".c2c-quotes"),c=e.querySelectorAll(".c2c [data-side]");function i(){let d=s==="buy"?"买入":"卖出";a.innerHTML=xt.map(({name:o,min:p,max:u},f)=>`
+      <article>
+        <h3>${o}</h3>
+        <div><span>单价</span><b>¥${Ce(St[t][s][f])}</b></div>
+        <div><span>单笔限额</span>${m(p)} – ${m(u)} ${t}</div>
+        <button class="${s==="buy"?"primary":"secondary"}" aria-label="${o}，${d} ${t}">${d} ${t}</button>
+      </article>`).join(""),a.querySelectorAll("button").forEach((o,p)=>{o.onclick=()=>l(xt[p],d,St[t][s][p])})}c.forEach(d=>{d.onclick=()=>{s=d.dataset.side;for(let o of c)o.setAttribute("aria-pressed",String(o===d));i()}});function l({name:d,min:o,max:p},u,f){let k=u==="买入"?"预计支付":"预计收到";r(`模拟${u} ${t}`,`
+      <dl class="facts"><div><dt>报价方</dt><dd>${d}</dd></div>
+        <div><dt>单价</dt><dd>¥${Ce(f)} / ${t}</dd></div></dl>
+      <div class="input-label"><label for="c2c-amount">${u}数量</label><span>限额 ${m(o)} – ${m(p)} ${t}</span></div>
+      <div class="input-box"><input id="c2c-amount" inputmode="decimal" autocomplete="off" placeholder="0.00" required autofocus>
+        <button type="button" class="max-btn">最大</button><span>${t}</span></div>
+      <dl class="facts"><div><dt>${k}</dt><dd id="c2c-estimate" aria-live="polite">—</dd></div></dl>
+      <p class="help">仅生成本地模拟订单，无需付款或转账。</p>`,"确认模拟订单",async()=>{let y=M();if(!y)throw Error(`请输入 ${o} 至 ${p} 的数量，最多六位小数`);return qt.unshift({time:Date.now(),coin:t,name:d,side:u,amount:y,price:f,value:y*f}),e.querySelector(".c2c-orders").innerHTML=Lt(t),"模拟订单已完成"});let x=document.getElementById("c2c-amount"),F=document.getElementById("c2c-estimate");function M(){let y=x.value.trim(),E=Number(y);return/^\d+(\.\d{0,6})?$/.test(y)&&E>=o&&E<=p?E:0}function $(){let y=M();F.textContent=y?"¥"+Ce(y*f):"—",x.form.querySelector(".form-error").hidden=!0}x.oninput=$,x.parentElement.querySelector("button").onclick=()=>{x.value=String(p),$()}}i()}var R=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),zt={add:"M5 12h14M12 5v14",subtract:"M5 12h14",pause:"M8 5v14M16 5v14",play:"M6 4l13 8-13 8z",copy:"M8 8h12v12H8z M4 15V4h11",download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",close:"M6 6l12 12M18 6 6 18",search:"M18 10A7 7 0 1 1 4 10a7 7 0 1 1 14 0zM16 15l5 5"},$e=e=>`<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
+  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${zt[e]}"/></svg>`,Y=(e,t,n="",r="")=>`<button type="button" class="mc-btn ${n}" data-op="${e}">${r?$e(r):""}${t}</button>`,Ne=e=>`<button type="button" class="mc-address" data-copy="${R(e)}"
+  title="${R(e)}" aria-label="复制地址 ${R(e)}">${R(e.slice(0,6)+"…"+e.slice(-4))}${$e("copy")}</button>`,W=(e,t)=>`<div><dt>${R(e)}</dt><dd>${R(t)}</dd></div>`,ve=(e,t,n="",r=!1)=>`<input type="number" inputmode="${r?"numeric":"decimal"}" aria-label="${R(e)}"
+      value="${Number.isFinite(t)?t:""}" step="${r?1:1e-6}" ${n} required>`,Re=(e,t)=>`<div class="mc-amount">${e}<span>${R(t)}</span></div>`,et=e=>e==="invite"?"人":e==="daily"||e==="total"?"U":"次";function Kt(e,t){let n=e.days===null;return`<section class="mc-ticket">
+    <h3>门票设置</h3>
+    <div class="mc-grid">
+      <div><label for="mc-price">入园门票</label>
+        ${Re(ve("入园门票",e.price,'id="mc-price" min="0" max="1000000000"'),t)}
+        <p>设为 0 可免费入园，门票收入自动进入 ${t} 基础池。</p></div>
+      <div><div class="mc-row"><label for="mc-days">有效期</label>
+        <label class="mc-check"><input type="checkbox" id="mc-unlimited" ${n?"checked":""}>不限</label></div>
+        ${Re(ve("有效期",e.days,`id="mc-days" min="1" max="36500" ${n?'disabled placeholder="不限"':""}`,!0),n?"":"天")}</div>
+      <div><span>重复购买</span>
+        <button type="button" class="mc-toggle" data-op="repeat" role="switch" aria-checked="${e.repeat}"
+          aria-label="重复购买" ${n?"disabled":""}>${e.repeat?"是":"否"}<span></span></button>
+        <p>${n?"有效期不限时不可重复购买。":e.repeat?"到期后需领完上期奖励才能再次购票。":"每个地址仅限购买一次。"}</p></div>
+    </div>
+  </section>`}function Yt(e,t,n){let r=t.tasks[e],s=R(V[e]||t.custom[e]),a=et(e),c={U:"交易量门槛",人:"邀请人数",次:"完成次数"}[a];return`<section class="mc-task" data-task="${R(e)}">
+    <div class="mc-row">
+      <h4>${s}</h4>
+      <div class="mc-stepper">
+        <button type="button" data-op="subtract" aria-label="${s}减少一级" ${r.length?"":"disabled"}>${$e("subtract")}</button>
+        <span>${r.length} 级</span>
+        <button type="button" data-op="add" aria-label="${s}增加一级">${$e("add")}</button>
+      </div>
+    </div>
+    ${r.length?`<div class="mc-tiers">
+      <div><span>等级</span><span>${c} (${a})</span><span>奖励 (mini${n})</span></div>
+      ${r.map((i,l)=>`<div data-index="${l}">
+        <strong>L${l+1}</strong>
+        ${ve(s+" L"+(l+1)+" "+c,i.threshold,'data-field="threshold" min="'+(a==="U"?"0.000001":"1")+'"',a!=="U")}
+        ${ve(s+" L"+(l+1)+" 奖励数量",i.reward,'data-field="reward" min="0.000001"')}
+      </div>`).join("")}
+      </div>
+      ${e==="invite"?`<label for="mc-invite">每位受邀用户最低交易量</label>
+        ${Re(ve("每位受邀用户最低交易量",t.inviteVolume,'id="mc-invite" min="0.000001"'),"U")}`:""}
+    `:"<p>任务已关闭，增加一级即可启用。</p>"}
+    ${t.custom[e]?Y("removeTask","移除任务","mc-link"):""}
+  </section>`}function Jt(e,t){return`<form class="mc-editor">
+    ${e.mode==="ticket"?Kt(t,e.coin):""}
+    <section class="mc-tasks">
+      <div class="mc-row"><h3>奖励任务</h3>${Y("newTask","添加任务","","add")}</div>
+      <p>各等级独立发奖，奖励数量按减半前填写。等级调至 0 可关闭任务。</p>
+      <div class="mc-grid">${Object.keys(t.tasks).map(r=>Yt(r,t,e.coin)).join("")}</div>
+    </section>
+    <div class="mc-save">
+      <span class="mc-error" role="alert"></span>
+      ${Y("undo","撤销修改")}
+      <button type="submit" class="mc-btn mc-primary">保存配置</button>
+    </div>
+  </form>`}var me={target:"目标币种基础池",mini:"mini 币基础池",burn:"销毁池"},tt=(e,t)=>e==="target"?t:"mini"+t;function Gt(e,t){let{coin:n,tickets:r,swaps:s,grants:a,poolLog:c}=e,i=(p,u)=>m(p.reduce((f,k)=>f+k[u],0)),l=c.filter(p=>p.pool==="burn"),d=l.reduce((p,u)=>p+Math.max(0,-u.amount),0),o={target:(e.mode==="ticket"?W("门票收入",i(r,"price")+" "+n):"")+W("兑换支出",i(s,"received")+" "+n),mini:W("累计发放",i(a,"amount")+" mini"+n)+W("减半次数",e.halvings),burn:W("兑换转入",i(l.filter(p=>p.amount>0),"amount")+" mini"+n)+W("累计清算",m(d)+" mini"+n)};return`<section class="mc-pools">${Object.entries(me).map(([p,u])=>{let f=e[p+"Pool"],k=p.charAt(0).toUpperCase()+p.slice(1);return`<article aria-label="${u}">
+      <h3>${u}</h3>
+      <strong>${m(f)} <small>${tt(p,n)}</small></strong>
+      <dl>${o[p]}</dl>
+      <div class="mc-inline mc-pool-actions">
+        ${p==="burn"?Y("burnDetails","销毁池明细"):Y("fund"+k,"补充基础池","","add")}
+        ${t?`<button class="mc-btn mc-link mc-danger" data-op="withdraw${k}"
+          type="button" ${f>0?"":"disabled"}>清算转出</button>`:""}
+      </div>
+    </article>`}).join("")}</section><section class="mc-ledger"></section>`}function Xt(e){let t=e.managers.some(n=>n.toLowerCase()===ye.toLowerCase());return`<section class="mc-access">
+    <h3>项目方授权地址</h3>
+    <p>授权后，该地址可修改当前 ${e.coin} 活动的配置、补充两个基础池和查看明细。</p>
+    <form class="mc-auth">
+      <input type="text" aria-label="项目方地址" name="address" autocomplete="off" placeholder="输入以 0x 开头的项目方地址" required>
+      <button type="submit" class="mc-btn mc-primary">添加授权</button>
+    </form>
+    ${t?"":Y("authorizeDemo","重新授权演示项目方","mc-link")}
+    <div class="mc-list">${e.managers.map(n=>`<div class="mc-row">${Ne(n)}
+      <button type="button" class="mc-btn mc-link mc-danger" data-revoke="${R(n)}">撤销授权</button></div>`).join("")||"<p>暂未授权项目方地址</p>"}</div>
+    <div class="mc-row mc-delete"><div><h3>删除活动</h3><p>仅作用于本页所选的版本和币种。</p></div>${Y("delete","删除活动","mc-danger")}</div>
+  </section>`}function Qt(e,t){let{coin:n}=e;switch(t){case"tickets":return{title:"购票记录",headers:["用户地址","购买时间","入园门票","门票到期时间"],rows:e.tickets.map(r=>[r.address,j(r.time),m(r.price)+" "+n,r.expires===null?"不限":j(r.expires)])};case"grants":return{title:"发放记录",headers:["用户地址","发放时间","奖励数量","达标任务","领取状态"],rows:e.grants.map(r=>[r.address,j(r.time),m(r.amount)+" mini"+n,(r.taskName||V[r.task]||e.config.custom[r.task]||"自定义任务")+" ≥ "+m(r.threshold)+" "+et(r.task),r.claimed===null?"待领取":"已领取"])};case"swaps":return{title:"兑换记录",headers:["用户地址","兑换时间","卖出数量","获得数量"],rows:e.swaps.map(r=>[r.address,j(r.time),m(r.quantity)+" mini"+n,m(r.received)+" "+n])};case"pools":return{title:"资金池流水",headers:["操作地址","时间","类型","资金池","变动数量"],rows:e.poolLog.map(r=>[r.address,j(r.time),r.kind,me[r.pool],(r.amount>0?"+":"")+m(r.amount)+" "+tt(r.pool,n)])}}}function Zt(e,t,n){let r=c=>{let i=String(c);return/^[\s]*[=+@-]/.test(i)&&!/^[+-][0-9,.]+$/.test(i)&&(i="'"+i),'"'+i.replaceAll('"','""')+'"'},s=[e,...t].map(c=>c.map(r).join(",")).join(`\r
+`),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF",s],{type:"text/csv;charset=utf-8"})),a.download=n+".csv",a.click(),setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}function Mt(e,t,n,r){let{title:s,headers:a,rows:c}=Qt(t,n),i=n==="pools"?`<div class="mc-filters" role="group" aria-label="筛选资金池">
+    ${Object.entries({all:"全部",...me}).map(([$,y])=>`<button type="button" data-pool-filter="${$}" aria-pressed="${$===(r.pool??"all")}">${y}</button>`).join("")}
+  </div>`:"";e.innerHTML=`<div class="mc-row mc-ledger-head">
+    <h3>${n==="pools"?s:""}<span aria-live="polite"></span></h3>
+    <div class="mc-inline"><label class="mc-search">${$e("search")}<input type="search" aria-label="搜索地址" placeholder="搜索地址"></label>
+      ${Y("download","导出","","download")}</div>
+  </div>${i}<div class="mc-table"></div><div class="mc-pages"></div>`;let l=e.querySelector("input"),d=e.querySelector('[data-op="download"]'),o=e.querySelector(".mc-pages"),p=12;l.value=r.query??"";let u=r.page??1,f=c,k=r.pool??"all";function x(){let $=Math.ceil(f.length/p);u=Math.max(1,Math.min(u,$)),Object.assign(r,{page:u,pool:k,query:l.value}),d.disabled=f.length===0,e.querySelector("h3 span").textContent=(n==="pools"?" · ":"共 ")+f.length+" 条",e.querySelector(".mc-table").innerHTML=`<table aria-label="${s}"><thead><tr>${a.map(y=>"<th>"+y+"</th>").join("")}</tr></thead>
+      <tbody>${f.slice((u-1)*p,u*p).map(y=>`<tr>${y.map((E,U)=>`<td data-label="${a[U]}">${U===0?Ne(E):R(E)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      ${f.length?"":`<p class="mc-empty">${l.value?"没有匹配的记录":"暂无"+s}</p>`}`,o.innerHTML=$>1?`<button type="button" class="mc-btn" data-step="-1" ${u===1?"disabled":""}>上一页</button>
+      <span>${u} / ${$}</span><button type="button" class="mc-btn" data-step="1" ${u===$?"disabled":""}>下一页</button>`:""}function F($=!0){let y=l.value.trim().toLowerCase();f=c.filter(E=>E[0].toLowerCase().includes(y)&&(k==="all"||E[3]===me[k])),$&&(u=1),x()}l.oninput=()=>F();let M=e.querySelectorAll("[data-pool-filter]");for(let $ of M)$.onclick=()=>{k=$.dataset.poolFilter;for(let y of M)y.setAttribute("aria-pressed",String(y===$));F()};d.onclick=()=>Zt(a,f,t.coin+"-"+(t.mode==="ticket"?"门票版":"无门票版")+"-"+(k==="all"?s:me[k]+"明细")),o.onclick=$=>{let y=$.target.closest("[data-step]");y&&(u+=Number(y.dataset.step),x(),e.scrollIntoView({block:"start"}))},F(!1)}function ce(e,t,n,r,s=!1){let a=document.createElement("dialog");a.className="mc-dialog mc-console",a.setAttribute("aria-labelledby","mc-dialog-title"),a.innerHTML=`<div class="sheet-handle" aria-hidden="true"></div><form>
+    <div class="mc-row" data-sheet-drag><h3 id="mc-dialog-title">${e}</h3>
+    <button type="button" aria-label="关闭" data-cancel>${$e("close")}</button></div>
+    ${t}
+    <p class="mc-error" role="alert"></p>
+    <div class="mc-inline"><button type="button" class="mc-btn" data-cancel>取消</button>
+      <button type="submit" class="mc-btn ${s?"mc-destructive":"mc-primary"}">${n}</button></div>
+  </form>`,document.body.append(a),a.addEventListener("close",()=>a.remove(),{once:!0}),a.querySelectorAll("[data-cancel]").forEach(c=>c.onclick=()=>N(a)),a.querySelector("form").onsubmit=async c=>{c.preventDefault(),c.stopPropagation();let i=c.currentTarget,l=i.querySelector('[type="submit"]');if(!(l.disabled||a.dataset.sheet==="closing")){i.setAttribute("aria-busy","true"),i.querySelectorAll("[data-cancel]").forEach(d=>d.disabled=!0),l.disabled=!0;try{await r(new FormData(i)),await N(a)}catch(d){a.querySelector('[role="alert"]').textContent=d.message,i.removeAttribute("aria-busy"),i.querySelectorAll("[data-cancel]").forEach(o=>o.disabled=!1),l.disabled=!1}}},qe(a)}function en(e,t,n){let r=t.endsWith("Mini")?"mini":t.endsWith("Burn")?"burn":"target",s=t.startsWith("withdraw"),a=s?me[r]+"清算转出":"补充"+me[r],c=s?"转出数量":"补充数量",i=tt(r,e.coin),l=e[r+"Pool"],d=s?Math.min(l,1e9):1e9,o=r==="burn"?"用户兑换卖出的 mini 币进入销毁池，仅超级管理员可清算转出。":s?"转出将减少基础池余额，影响后续奖励或兑换。":"确认后，数量将计入所选基础池。";ce(a,`<dl>${W("当前余额",m(l)+" "+i)}</dl>
+    <label for="mc-transfer">${c}</label>
+    ${Re(ve(c,NaN,`name="amount" id="mc-transfer" min="0.000001" max="${d}" placeholder="0.00" autofocus`),i)}
+    <p>${o}</p>`,s?"确认转出":"确认补充",p=>{let u=Number(p.get("amount")),f=s?{type:"adjust",pool:r,amount:-u}:{type:"fund",pool:r,amount:u};return n(f,s?"已清算转出":"基础池已补充")},s)}var Ze;function nt(e,{state:t,actor:n,run:r,notify:s,copyAddress:a}){let c=n.role==="admin",i=t.mode==="ticket",l=c||n.role==="manager"&&t.managers.some(b=>b.toLowerCase()===n.address.toLowerCase()),d=[n.role,n.address,t.coin,t.mode,t.created,t.deleted,l].join("/");Ze?.scope!==d&&(Ze={scope:d,tab:c?"permissions":"config",edits:null,ledgers:{}});let o=Ze,p=[...c?[["permissions","授权管理"]]:[],["config","项目配置"],["pools","基础池管理"],...i?[["tickets","购票记录"]]:[],["grants","发放记录"],["swaps","兑换记录"]],u=o.edits??structuredClone(t.config),f=i?"门票版":"无门票版",k=t.coin+" · "+f,x=t.paused?"恢复购票":"暂停购票",F=c?"技术管理员":"项目方授权地址";e.innerHTML='<div class="mc-console"></div>';let M=e.firstElementChild,$=()=>M.querySelector(".mc-body");function y(b=""){if(t.deleted||!l){M.innerHTML=`<div class="mc-unavailable"><h3>${t.deleted?"本活动已删除":"当前地址未获授权"}</h3>
+        ${t.deleted?c?Y("restore","重新创建活动","mc-primary"):"<p>请联系技术管理员重新创建活动。</p>":`<p>将以下地址交给技术管理员，为 ${k} 开通管理权限。</p>${Ne(n.address)}`}</div>`;return}M.innerHTML=`<div class="mc-tabs" role="group" aria-label="管理模块">
+      ${p.map(([I,D])=>`<button type="button" data-tab="${I}" aria-pressed="${I===o.tab}">${D}</button>`).join("")}
+    </div>
+    <div class="mc-row mc-context"><div class="mc-inline"><span>${F}</span>${Ne(n.address)}</div>
+      ${i&&o.tab==="config"?`<div class="mc-inline"><span>${t.paused?"已暂停":"进行中"}</span>
+        ${Y("pause",x,"",t.paused?"play":"pause")}</div>`:""}
+    </div>
+    <div class="mc-body"></div>`;let h=M.querySelector("[aria-pressed=true]"),v=h.parentElement;v.onscroll=()=>{v.classList.toggle("mc-left",v.scrollLeft>1),v.classList.toggle("mc-right",v.scrollWidth-v.clientWidth-v.scrollLeft>1)},v.scrollLeft=h.offsetLeft-(v.clientWidth-h.offsetWidth)/2,v.onscroll();let T=$();o.tab==="config"?(T.innerHTML=Jt(t,u),E()):o.tab==="pools"?(T.innerHTML=Gt(t,c),Mt(T.querySelector(".mc-ledger"),t,"pools",o.ledgers.pools??={})):o.tab==="permissions"?T.innerHTML=Xt(t):Mt(T,t,o.tab,o.ledgers[o.tab]??={}),b&&M.querySelector(b)?.focus({preventScroll:!0})}function E(){let b=Ee(u),h=!!b||JSON.stringify(u)!==JSON.stringify(t.config);o.edits=h?u:null;let v=M.querySelector(".mc-editor");v.querySelector(".mc-error").textContent=b,v.querySelector('[type="submit"]').disabled=!h||!!b,v.querySelector('[data-op="undo"]').hidden=!h}async function U(b,h){let v=o.edits;(b.type==="configure"||b.type==="reset")&&(o.edits=null);try{await r(b)}catch(T){throw o.edits=v,T}(b.type==="configure"||b.type==="reset")&&(o.finiteTicket=null),s(h)}function de(b,h){let v=h?"添加授权":"撤销授权";ce(v,`<p>${k}</p><code>${R(b)}</code>
+      <p>${h?"授权后，该地址可管理活动配置并补充目标币种和 mini 币基础池。":"该地址将失去本活动的项目方权限。"}</p>`,v,()=>U({type:"authorize",address:b,enabled:h},h?"已添加授权":"已撤销授权"),!h)}M.oninput=b=>{let h=b.target;if(!h.closest(".mc-editor"))return;let v=h.valueAsNumber;if(h.id==="mc-price")u.price=v;else if(h.id==="mc-days")u.days=v;else if(h.id==="mc-invite")u.inviteVolume=v;else if(h.dataset.field){let T=h.closest("[data-task]").dataset.task,I=h.closest("[data-index]").dataset.index;u.tasks[T][I][h.dataset.field]=v}else return;E()},M.onchange=b=>{b.target.id==="mc-unlimited"&&(b.target.checked?(o.finiteTicket={days:u.days,repeat:u.repeat},u.days=null,u.repeat=!1):(Object.assign(u,o.finiteTicket??{days:7,repeat:!1}),o.finiteTicket=null),y("#mc-unlimited"))},M.onsubmit=b=>{if(b.preventDefault(),b.target.matches(".mc-auth")){let T=b.target.elements.address.value.trim();return/^0x[a-f\d]{40}$/i.test(T)?t.managers.some(I=>I.toLowerCase()===T.toLowerCase())?s("该地址已获得授权","error"):de(T,!0):s("请输入 0x 开头的 40 位十六进制地址","error")}if(!b.target.matches(".mc-editor")||!o.edits||Ee(u))return;let h=i?W("入园门票",m(u.price)+" "+t.coin)+W("有效期",u.days===null?"不限":u.days+" 天")+W("重复购买",u.repeat?"是":"否"):"",v=Object.entries(u.tasks).map(([T,I])=>W(V[T]||u.custom[T],I.length?I.length+" 级":"已关闭")).join("");ce("保存配置",`<p>${k}</p><dl>${h}${v}</dl>`,"确认保存",()=>U({type:"configure",config:u},"配置已保存"))},M.onclick=async b=>{let h=b.target.closest("button");if(!h||h.closest(".mc-dialog"))return;let{tab:v,copy:T,revoke:I,op:D}=h.dataset;if(v)return o.tab=v,e.parentElement.scrollTop=0,y(`[data-tab="${v}"]`);if(T){try{await navigator.clipboard.writeText(T),s("地址已复制")}catch{a(T)}return}if(I)return de(I,!1);if(D==="authorizeDemo")return de(ye,!0);if(D==="repeat")return u.repeat=!u.repeat,y('[data-op="repeat"]');if(D==="undo")return o.edits=null,o.finiteTicket=null,nt(e,{state:t,actor:n,run:r,notify:s,copyAddress:a});if(D==="pause"){let H=t.paused?"恢复后，用户可再次购买门票。":"暂停后停止接收新购票，已购门票继续有效。";return ce(x,`<p>${H}</p>`,x,()=>U({type:"pause"},t.paused?"已恢复购票":"已暂停购票"))}if(D==="burnDetails"){let H=M.querySelector(".mc-ledger"),Q=H.querySelector("input[type=search]");Q.value="";let re=H.querySelector("[data-pool-filter=burn]");re.click(),re.focus({preventScroll:!0}),H.scrollIntoView({block:"nearest"});return}if(["fundTarget","fundMini","withdrawTarget","withdrawMini","withdrawBurn"].includes(D))return en(t,D,U);if(D==="newTask")return ce("添加任务",`<label for="mc-name">任务名称</label>
+        <input type="text" name="name" id="mc-name" placeholder="例如，社区签到" required maxlength="60" autofocus>
+        <p>按累计完成次数发奖。添加后可调整各级门槛和奖励数量。</p>`,"添加任务",H=>{let Q=H.get("name").trim();if(!Q||/[<>]/.test(Q))throw Error("请输入有效的任务名称");if([...Object.values(V),...Object.values(u.custom)].includes(Q))throw Error("该任务名称已存在");let re="custom_"+Date.now();u.custom[re]=Q,u.tasks[re]=[{threshold:1,reward:1}],y(),M.querySelector(`[data-task="${re}"] input`).focus()});let ne=h.closest("[data-task]")?.dataset.task;if(D==="removeTask")return ce("移除任务",`<p>从配置中移除「${R(u.custom[ne])}」，保存后生效。</p>`,"移除",()=>{delete u.custom[ne],delete u.tasks[ne],y()},!0);if(D==="add"||D==="subtract"){let H=u.tasks[ne];if(D==="add"){let Q=H.at(-1),re=et(ne)==="U"?1e4:1;H.push(structuredClone(t.config.tasks[ne]?.[H.length]??{threshold:(Q?.threshold??0)+re,reward:Q?.reward??1}))}else H.pop(),ne==="invite"&&!H.length&&!(u.inviteVolume>0&&u.inviteVolume<=1e9)&&(u.inviteVolume=t.config.inviteVolume||1e4);return y(`[data-task="${ne}"] [data-op="${D}"]`)}if(D==="delete")return ce("删除活动",`<p>将删除 ${k} 的活动和记录。重新创建时将使用初始设置。</p>
+        <label for="mc-ack">输入「删除」确认</label><input type="text" id="mc-ack" name="ack" required autocomplete="off" autofocus>`,"确认删除",H=>{if(H.get("ack").trim()!=="删除")throw Error("请输入「删除」");return U({type:"delete"},"活动已删除")},!0);if(D==="restore")return ce("重新创建活动",`<p>将为 ${k} 创建使用初始配置的新活动。</p>`,"重新创建",()=>U({type:"restore"},"已重新创建活动"))},y()}var g=e=>document.getElementById(e),S=g("sheet"),A=g("management-sheet"),Be=location.protocol==="file:",X,Fe=!1,Me,At=[["overview","概览","ChartLineUp"],["balance","我的 mini 币","Wallet"],["tasks","奖励任务","ListChecks"],["records","我的记录","Receipt"]],rt={user:"活动首页",manager:"项目方管理",admin:"技术后台"},tn={total:"ChartLineUp",daily:"CalendarCheck",invite:"UsersThree"},C=(e,t=18)=>`<svg class="ico" aria-hidden="true" width="${t}" height="${t}"><use href="./assets/icons.svg#${e}"/></svg>`,be=e=>String(e).replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),Et=e=>e.slice(0,6)+"…"+e.slice(-4),lt=e=>e==="invite"?"人":["total","daily"].includes(e)?"U":"次",Tt=e=>`<img src="./assets/${e==="FU"?"fu.svg":"usdt.png"}" alt="" width="16" height="16">${e}`,ke=e=>`<dl class="facts">${e.map(([t,n])=>`<div><dt>${t}</dt><dd>${n}</dd></div>`).join("")}</dl>`,P=(e,t,n="secondary",r=!1)=>`<button type="button" class="${n}" data-do="${e}" ${r?"disabled":""}>${t}</button>`,q,L,J=0,le=!1,jt,fe="grants",Pt,st,Ve;function dt(e=Be&&history.state?.miniURL||location.href){let t=new URL(e).searchParams,n=t.get("role")||(t.get("view")==="manage"?"manager":"user");return{role:["manager","admin"].includes(n)?n:"user",coin:t.get("coin")==="USDT"?"USDT":"FU",mode:t.get("mode")==="free"?"free":"ticket",...t.get("page")==="c2c"&&n==="user"?{page:"c2c"}:{}}}function G(e){let t={...L,...e},n=new URL(location.href);return n.search=new URLSearchParams(t),t.role==="user"&&n.searchParams.delete("role"),(!t.page||t.role!=="user")&&n.searchParams.delete("page"),n.hash="",n.href}function te(e,t="ok"){let n=g("message");clearTimeout(jt);let r=S.open?S:A.open?A:document.body;n.parentElement!==r&&r.append(n),n.textContent=e,n.className=t,n.hidden=!1,jt=setTimeout(()=>n.hidden=!0,3e3)}function B(){return q.now+Date.now()-Pt}function ut(e){q=e,Pt=Date.now()}function Ut(e,t=!1){let n=dt(e),r=L.role!=="user"&&n.role!=="user",s=L.role==="user"&&n.role!=="user",a={miniURL:e,sheetEntry:s||r&&history.state?.sheetEntry};history[t||r?"replaceState":"pushState"](a,"",Be?location.href:e),L.page!==n.page&&!s&&window.scrollTo({top:0,behavior:"instant"}),Te()}function Dt(){le||A.dataset.sheet==="closing"||(N(A),history.state?.sheetEntry?history.back():Ut(G({role:"user"}),!0))}async function Te(){let e=++J,t=dt(),n=t.role!=="user",r=L&&L.role!=="user";if(n&&!r&&(Me={top:scrollY,restoration:history.scrollRestoration},history.scrollRestoration="manual"),!n&&(A.open||r)){let s=document.querySelector(".mc-dialog[open]");if(s&&await N(s),await N(A),e!==J)return;Fe=!1,A.contains(g("message"))&&document.body.append(g("message")),A.replaceChildren(),X=null}try{let s=L&&L.coin===t.coin&&L.mode===t.mode,a=n&&s&&q&&!L.page?null:await Le({...t,role:"user"}),c=n?await Le(t):null;if(e!==J)return;s||(fe="grants"),L=t,a&&(ut(a),je()),n?(X=c,he(!0)):Me?(history.scrollRestoration=Me.restoration,window.scrollTo({top:Me.top,behavior:"instant"}),document.querySelector(".manage-link")?.focus({preventScroll:!0}),Me=null):location.hash&&g(location.hash.slice(1))?.scrollIntoView()}catch(s){if(e!==J)return;if(q){te(s.message,"error");return}g("content").innerHTML=`<div class="loading">${be(s.message)} ${P("retry","重新加载")}</div>`}}async function we(e){if(le)throw new Error("操作处理中，请稍候");if(L.role!=="admin"&&!O()&&!["tomorrow","expire"].includes(e.type))throw new Error("钱包已断开，请重新连接");le=!0;let t=++J;try{let n=L.role!=="user",r=await Le(L,e,(n?X:q).revision);if(t!==J)return;n?(X=r,he()):(ut(r),je())}finally{le=!1}}function Ie(e,t,n=""){return`<details class="dropdown ${n}"><summary>${e}${C("CaretDown",13)}</summary><div class="pop">${t}</div></details>`}function ee(e,t,n){return P(e,C(n,17)+t,"choice")}function at(e,t){return`<a class="choice" data-route href="${G({role:e})}">${C(t,17)}${rt[e]}</a>`}function Ht(e){return Ie(Tt(e),["FU","USDT"].map(t=>`<a data-route class="choice" href="${G({coin:t})}">${Tt(t)}${e===t?C("Check",15):""}</a>`).join(""),"coin-picker")}function nn(){let{state:e,actor:t}=q,n=O(),r=L.page==="c2c",s=`<span class="menu-caption">演示地址</span><span class="address">${t.address}</span>
+    <div class="wallet-balance">可用余额 <strong>${m(oe(e,t.address,B()).wallet)} ${e.coin}</strong></div>
+    ${ee("copy","复制地址","Copy")}${ee("disconnect","断开连接","SignOut")}`,a=n?Ie(C("Wallet",19)+Et(t.address),s,"account-menu"):P("connect",C("Wallet")+"连接演示钱包","primary wallet-connect"),c=!e.deleted&&n&&ae(e,t.address,B()),i=ee("about","演示说明","Info");!e.deleted&&!r&&(c&&(i+=ee("trade","模拟交易","ChartLineUp")+ee("invite","模拟邀请","UsersThree")),i+=ee("tomorrow","模拟次日","CalendarCheck"),c&&Z(e,t.address)?.expires&&(i+=ee("expire","模拟门票到期","Clock"))),i+="<hr>"+at("manager","GearSix")+at("admin","ShieldCheck"),g("tools").innerHTML=Ie(C("PlayCircle",19)+"<span>演示工具</span>",i,"demo-menu")+a,g("tools").querySelector(".demo-menu summary").setAttribute("aria-label","演示工具"),g("navigation").hidden=!r,g("navigation").innerHTML=r?`<a data-route href="${G({page:null})}">活动首页</a><a class="chosen" href="#content">C2C 交易</a>`:"",g("mobile-navigation").hidden=r||e.deleted,g("mobile-navigation").innerHTML=At.map(([l,d,o])=>`<a href="#${l}">${C(o,19)}${d}</a>`).join(""),g("overview").hidden=r,g("toolbar").hidden=r,document.title=r?"C2C 交易 · 趣味mini币":"趣味mini币",g("live").textContent=e.deleted?"已结束":e.paused?"已暂停购票":"进行中",g("live").classList.toggle("stopped",e.deleted||e.paused),document.querySelector(".guide").hidden=e.deleted,g("tagline").textContent=`交易或邀请好友，赚取 mini 币并兑换 ${e.coin}。`,g("toolbar").innerHTML=`<div class="mode-tabs">
+    ${["ticket","free"].map(l=>`<a href="${G({mode:l})}" data-route aria-current="${e.mode===l?"page":"false"}">${l==="ticket"?"门票版":"无门票版"}</a>`).join("")}
+    </div><div class="toolbar-right">
+    ${Ht(e.coin)}
+    <a class="manage-link" data-route aria-label="项目方管理" aria-haspopup="dialog" aria-expanded="false" href="${G({role:"manager"})}">${C("GearSix",17)}<span>项目方管理</span></a>
+    </div>`,g("footnote").textContent=ie?"本地演示 · 仅使用模拟资产":"模拟数据保存在当前浏览器"}var Ot='<div class="sheet-handle" aria-hidden="true"></div>',Nt=`<button class="sheet-x" type="button" data-do="leave-manager" aria-label="关闭">${C("X",20)}</button>`;function Rt(e){_("复制地址",'<div class="input-box"><input aria-label="地址" readonly id="copy-address" value="'+be(e)+'"></div>'),g("copy-address").select()}function rn(e){let t=O();return`<div class="login-brand">
+    <img src="./assets/fufuture.svg" width="103" alt="Fufuture"><span>趣味mini币</span>${Nt}
+    </div>
+    <div class="login-panel">
+      <div class="login-art"><img width="168" height="126" src="./assets/mini-hd-still.webp" alt=""></div>
+      <h2 id="management-title">项目方登录</h2>
+      <p>请使用项目方钱包签名验证，观察钱包无法登录。</p>
+      <div class="login-wallet">
+        <span>${C("Wallet",23)}</span>
+        <div role="status">${t?"已连接钱包":"钱包未连接"}
+        ${t?P("copy-manager",Et(e.address)+C("Copy",14),"login-address"):""}</div>
+        <button data-do="refresh-wallet" title="刷新" aria-label="刷新钱包">${C("ArrowClockwise",20)}</button>
+      </div>
+      ${t?P("sign-in",C("ShieldCheck",20)+"签名并登录","primary"):P("manager-connect","连接钱包","primary")}
+      <small>${C("ShieldCheck",15)}演示模式下不会请求真实钱包签名</small>
+    </div>`}function he(e=!1){let{state:t,actor:n,now:r}=X,s=n.role==="admin",a=!s&&!(Fe&&O()),c=A.classList.contains("login"),i=e?0:g("manager-scroll")?.scrollTop||0;if(document.title=(a?"项目方登录":rt[n.role])+" · 趣味mini币",document.querySelector(".manage-link")?.setAttribute("aria-expanded","true"),A.contains(g("message"))&&document.body.append(g("message")),A.classList.toggle("login",a),a)A.innerHTML=rn(n);else{let l=t.mode==="free"?"ticket":"free",d=`<a class="choice" data-route href="${G({mode:l})}">${C("Ticket",17)}切换至${l==="ticket"?"门票版":"无门票版"}</a>
+      ${at(s?"manager":"admin",s?"GearSix":"ShieldCheck")}
+      ${s?ee("reset","重置本期演示","ArrowClockwise"):""}
+      <hr>${ee("leave-manager","返回活动","ArrowLeft")}`;A.innerHTML=`${Nt}<div class="management-panel">
+      ${Ot}
+      <div class="manager-heading" data-sheet-drag>
+        <h2 id="management-title" tabindex="-1">${rt[n.role]} · ${t.mode==="ticket"?"门票版":"无门票版"}</h2>
+        <div class="toolbar-right">${Ht(t.coin)}
+          ${Ie(C("DotsThree",22),d,"staff-menu")}</div>
+      </div>
+      <div id="manager-scroll"><div id="manager-content"></div></div>
+    </div>`,A.querySelector(".staff-menu summary").setAttribute("aria-label","管理菜单")}A.open||qe(A,Dt),!a&&(nt(g("manager-content"),{state:t,actor:n,now:r,run:we,notify:te,copyAddress:Rt}),g("manager-scroll").scrollTop=i,(e||c)&&g("management-title").focus({preventScroll:!0}))}function sn(){return`<nav class="trade-links" aria-label="交易快捷入口">
+    <a href="https://xuanx9076-cpu.github.io/spot/" rel="noopener noreferrer" target="_blank">现货交易</a>
+    <a href="${G({role:"user",page:"c2c"})}" data-route>C2C 交易</a>
+    <a href="https://xuanx9076-cpu.github.io/follow/" rel="noopener noreferrer" target="_blank">一键跟单</a>
+  </nav>`}function an(){let{state:e,actor:{address:t}}=q,{coin:n,config:r}=e,s=O(),a=B(),c="mini"+n,i=s&&Z(e,t),l=s&&ae(e,t,a),d=oe(e,t,a).balance,o=Se(e,t),p=e.grants.filter(E=>E.address===t).reduce((E,U)=>E+U.amount,0),u=s?l?"已入园":i?"已到期":"尚未参加":"未连接",f=s?Pe(e,t,a):"",k=r.price===0?"免费入园":i?"再次购买":"购买门票",x=l?`<a class="secondary" href="#tasks">查看任务 ${C("ArrowDown",16)}</a>`:P("buy",C("Ticket",19)+(f||k),"primary",!!f),F=r.days===null?"不限":r.days+" 天",M=[[l?"门票到期时间":"有效期",l?i?.expires?j(i.expires):"不限":F],["重复购买",r.repeat?"是":"否"]],$=e.mode==="ticket",y=l&&i?i.price:r.price;return`<section class="paper balances" aria-label="我的活动">
+    <article>
+      <h2>${$?"入园门票":"目标币种基础池"}${$?`<span class="pill ${l?"joined":""}">${u}</span>`:""}</h2>
+      <p class="figure">${m($?y:e.targetPool)} <small>${n}</small></p>
+      ${ke($?M:[["mini 币基础池",m(e.miniPool)+" "+c],["减半次数",e.halvings]])}
+      <div class="btn-row ticket-actions">${s?x:P("connect","连接钱包","primary")}${sn()}</div>
+    </article>
+    <article class="my-coins" id="balance">
+      <div class="balance-view"><div>
+      <h2>我的 mini 币</h2>
+      <p class="figure">${s?m(d):"—"} <small>${c}</small></p>
+      ${ke([["累计获得",s?m(p)+" "+c:"—"],["待领取",s?m(o)+" "+c:"—"]])}
+      </div>${kt(e,C("CaretRight",14))}</div>
+      <div class="btn-row">${P("claim","领取奖励","primary",!s||!o)}${P("sell",C("ArrowsLeftRight")+"兑换","secondary",!s)}</div>
+    </article>
+  </section>`}function ot(e){return be(V[e]||q.state.config.custom[e]||"活动任务")}function it(e,t){let{state:n,actor:r}=q,s=ze(n,r.address,e,t.threshold,B());return n.grants.find(a=>a.address===r.address&&a.key===s)}function on(){let{state:e,actor:t}=q,n=O(),r=Object.entries(e.config.tasks).filter(([,s])=>s.length);return`<section class="block" id="tasks">
+    <div class="line"><h2>奖励任务</h2><span>奖励倍率 ×${m(1/2**e.halvings)}</span></div>
+    <div class="paper tasks" style="--columns:${Math.min(r.length,3)}">${r.map(([s,a])=>{let c=n?a.find(p=>!it(s,p)):a[0],i=c||a.at(-1),l=n?it(s,i):null,d=n?Ue(e,t.address,s,B()):0,o=l?.amount??He(e,i);return`<button type="button" class="task" data-task="${be(s)}" aria-haspopup="dialog">
+        <span class="task-title">${C(tn[s]||"FlagCheckered",21)}${ot(s)}${C("CaretRight",16)}</span>
+        <span class="level"><strong>${n?m(d):"—"}</strong> / ${m(i.threshold)} ${lt(s)}</span>
+        <progress aria-label="${ot(s)}" value="${Math.min(d,i.threshold)}" max="${i.threshold}"></progress>
+        <span class="prize"><span>${c||!n?"本级奖励":"完成全部等级"}</span><b>+${m(o)} mini${e.coin}</b></span>
+      </button>`}).join("")}</div>
+  </section>`}function pt(){let{state:e,actor:t}=q,n=o=>O()?o.filter(p=>p.address===t.address):[],r=n(e.grants),s=n(e.swaps),a=n(e.tickets),c={grants:["获取记录",["获得时间","达标任务","获得数量","领取状态"],r.map(o=>[j(o.time),o.taskName+" ≥ "+m(o.threshold)+" "+lt(o.task),m(o.amount)+" mini"+e.coin,o.claimed===null?"待领取":"已领取"])],swaps:["兑换记录",["兑换时间","卖出数量","到账数量"],s.map(o=>[j(o.time),m(o.quantity)+" mini"+e.coin,m(o.received)+" "+e.coin])]};e.mode==="ticket"&&(c.tickets=["购票记录",["购买时间","入园门票","门票到期时间"],a.map(o=>[j(o.time),m(o.price)+" "+e.coin,o.expires===null?"不限":j(o.expires)])]),c[fe]||(fe="grants"),st=c[fe];let[i,l,d]=st;return`<div class="record-line"><div class="record-tabs">${Object.entries(c).map(([o,[p,,u]])=>`<button data-record="${o}" aria-pressed="${fe===o}">${p}${u.length?`<small>${u.length}</small>`:""}</button>`).join("")}</div>
+    ${d.length?P("export",C("DownloadSimple")+"<span>导出</span>","export-btn"):""}</div>
+    <div class="record-list"><table aria-label="${i}"><thead><tr>${l.map(o=>`<th>${o}</th>`).join("")}</tr></thead>
+    <tbody>${d.map(o=>`<tr>${o.map((p,u)=>`<td data-title="${l[u]}">${be(p)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    ${d.length?"":`<div class="empty">${C("Receipt",30)}${O()?"暂无"+i:"请先连接演示钱包"}</div>`}</div>`}function cn(){let[e,t,n]=st,r=[t,...n].map(a=>a.map(c=>'"'+String(c).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(",")).join(`\r
+`),s=document.createElement("a");s.href=URL.createObjectURL(new Blob(["\uFEFF"+r],{type:"text/csv;charset=utf-8"})),s.download=L.coin+"-"+e+".csv",s.click(),setTimeout(()=>URL.revokeObjectURL(s.href),1e3)}function ln(){let{mode:e,coin:t,config:n}=q.state,r=e==="free"?["连接演示钱包后即可参与，无需购买门票。"]:[n.price?"门票为一次性消耗，购票费用进入 "+t+" 基础池，到期不退还。":"门票免费，点击「免费入园」即可参与。",n.days===null?"门票长期有效，每个地址仅可入园一次。":`每个地址从购票时起单独计时，有效期 ${n.days} 天。到期后停止累计任务。${n.repeat?"领完上期奖励后可再次入园，任务进度从零开始。":"本活动不支持重复购票。"}`];return(n.tasks.total.length||n.tasks.daily.length)&&r.push(`交易量统计 ${t} 和 mini${t} 的成交额，日交易量每天北京时间零点清零。`),n.tasks.invite.length&&r.push(`每位好友累计交易量达到 ${m(n.inviteVolume)} U，计为一次有效邀请。`),r.push("每个等级达标时单独结算，手动领取后可兑换。mini 币基础池每减半一次，后续任务奖励减半，最多减半 20 次。跨过减半线的当笔奖励按原数额发放。",`mini${t} 只可卖出。卖出的 mini 币进入销毁池，不再回到 mini 币基础池。预计获得的 ${t} 数量 = 目标币种基础池 × 卖出数量 ÷（mini 币基础池 + 卖出数量）。`),`<section id="rules" class="block"><h2>参与规则</h2><ol>${r.map(s=>`<li>${s}</li>`).join("")}</ol></section>`}function je(){let{state:e}=q;nn(),Ve?.disconnect();let t=g("content");if(L.page==="c2c"){Ct(t,{coin:e.coin,backURL:G({page:null}),showModal:_});return}if(e.deleted){t.innerHTML='<div class="paper loading">本期活动已结束，请切换其他币种或版本。</div>';return}t.innerHTML=an()+on()+'<section id="records" class="block">'+pt()+"</section>"+ln(),dn()}function dn(){let e=g("mobile-navigation").querySelectorAll("a"),t=At.map(([r])=>r);function n(){let s=innerHeight+scrollY>=document.documentElement.scrollHeight-4?t.at(-1):t.filter(a=>g(a)?.getBoundingClientRect().top<innerHeight*.37).at(-1)||"overview";for(let a of e)a.classList.toggle("chosen",a.hash==="#"+s),a.hash==="#"+s?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current")}Ve=new IntersectionObserver(n,{rootMargin:"0px 0px -62% 0px"});for(let r of t)Ve.observe(g(r));Ve.observe(document.querySelector("footer")),n()}function _(e,t,n,r){S.contains(g("message"))&&document.body.append(g("message")),S.innerHTML=`${Ot}<form>
+    <div class="dialog-head" data-sheet-drag><h2 id="sheet-title">${be(e)}</h2><button type="button" data-do="close" aria-label="关闭">${C("X",21)}</button></div>
+    <div class="dialog-body">${t}</div>
+    <p class="form-error" role="alert" hidden></p>
+    ${n?`<div class="dialog-buttons">${P("close","取消")}<button type="submit" class="primary">${n}</button></div>`:""}
+  </form>`,S.open?(S.scrollTop=0,(S.querySelector("[autofocus]")||S.querySelector(".dialog-head button")).focus({preventScroll:!0})):qe(S),S.querySelector("form").onsubmit=async s=>{if(s.preventDefault(),!r||le||S.dataset.sheet==="closing"||s.currentTarget.getAttribute("aria-busy")==="true")return;let a=s.currentTarget;a.setAttribute("aria-busy","true");let c=S.querySelector("[type=submit]");c.disabled=!0;try{let i=await r();await N(S),i&&te(i)}catch(i){let l=S.querySelector(".form-error");l.hidden=!1,l.textContent=i.message}finally{c.disabled=!1,a.removeAttribute("aria-busy")}}}function un(e){let{state:t,actor:{address:n}}=q,r=O()&&ae(t,n,B()),s=Ue(t,n,e,B()),a={total:"累计统计 "+t.coin+" 和 mini"+t.coin+" 的成交额，每个等级独立奖励。",daily:"每天北京时间零点重置交易量，已获得的奖励保留。",invite:`好友累计交易量达到 ${m(t.config.inviteVolume)} U 即为有效邀请，每位好友仅计一次。`},i=t.config.tasks[e].map((d,o)=>{let p=O()?it(e,d):null,u=p?p.claimed===null?"待领取":"已领取":r&&s>=d.threshold?"奖励池不足":"未达标";return`<tr><td>L${o+1}</td><td>${m(d.threshold)} ${lt(e)}</td><td>${m(p?.amount??He(t,d))} mini${t.coin}</td><td>${u}</td></tr>`}),l;if(!O())l=P("connect","连接钱包","primary");else if(r)if(e==="invite"){let d=Be?"":P("link",ie?"复制邀请链接":"复制活动链接");ie||(a.invite+="演示记录仅保存在本浏览器，使用「模拟邀请」可体验奖励。"),l=d+P("invite","模拟邀请","primary")}else e==="total"||e==="daily"?l=P("trade","模拟交易","primary"):l=P("custom","模拟完成任务","primary");else{let d=Pe(t,n,B());l=P("buy",d||(t.config.price?"购买门票":"免费入园"),"primary",!!d)}_(V[e]||t.config.custom[e],`<p class="help">${a[e]||"按达标次数累计任务进度，每个等级独立奖励。"}</p>
+    <div class="level-list"><table><thead><tr><th>等级</th><th>任务门槛</th><th>本级奖励</th><th>状态</th></tr></thead><tbody>${i.join("")}</tbody></table></div>
+    <div class="dialog-buttons">${l}</div><p id="copy-info" class="help"></p>`),S.dataset.task=e}function pn(e){let{state:t}=q,n=S.dataset.task,r=e==="invite",s=e==="trade",a=r?"模拟邀请":s?"模拟交易":"模拟完成任务",c=r?"好友累计交易量":s?"本次交易量":"完成次数",i=r?`模拟新增一位好友，其交易量达到 ${m(t.config.inviteVolume)} U 时计入有效邀请。`:s?"本次交易将同时计入累计交易量和日交易量。":"为「"+ot(n)+"」增加任务进度。",l=r?t.config.inviteVolume:s?1e4:1;_(a,`<label for="amount">${c}</label>
+    <div class="input-box"><input id="amount" type="number" inputmode="decimal" required min="0.000001" max="1000000000" step="0.000001" value="${l}"><span>${s||r?"U":"次"}</span></div>
+    <p class="help">${i}</p>`,"确认模拟",async()=>{let d=Number(g("amount").value),o=t.grants.length;await we(s||r?{type:r?"invite":"earn",volume:d}:{type:"custom",task:n,amount:d});let p=q.state.grants.length-o;return p?`已达成 ${p} 个等级，可领取奖励`:"已更新任务进度"})}function mn(){let{state:e,actor:t}=q,n=oe(e,t.address,B()),r="mini"+e.coin;function s(i){let l=i.trim(),d=Number(l);if(!/^(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(l)||d<=0||d>1e9)return{error:"请输入大于零的十进制数量，最多六位小数"};if(d>n.balance)return{error:"可用余额不足"};if(!e.miniPool||!e.targetPool)return{error:"基础池余额不足，暂时无法兑换"};let o=pe(e,d);return o?{quantity:d,received:o}:{error:"预计到账不足 0.000001 "+e.coin+"，请增加卖出数量"}}_("兑换 mini 币",`
+    <div class="input-label"><label for="amount">卖出数量</label><span>可用 ${m(n.balance)} ${r}</span></div>
+    <div class="input-box"><input inputmode="decimal" id="amount" placeholder="0.00" autocomplete="off" autofocus required>
+      ${P("max","最大","max-btn")}<b>${r}</b></div>
+    ${ke([["预计获得",`<strong id="estimate" aria-live="polite">—</strong> ${e.coin}`],["目标币种基础池",m(e.targetPool)+" "+e.coin],["mini 币基础池",m(e.miniPool)+" "+r],["销毁池",m(e.burnPool)+" "+r]])}
+    <p class="help">卖出的 mini 币进入销毁池，兑换数量越大，单价越低。</p>`,"确认兑换",async()=>{let{quantity:i,error:l}=s(g("amount").value);if(l)throw new Error(l);return await we({type:"sell",quantity:i}),fe="swaps",g("records").innerHTML=pt(),"兑换成功，到账 "+m(q.state.swaps[0].received)+" "+e.coin});let a=g("amount"),c=()=>{let{received:i,error:l}=s(a.value),d=a.value&&l||"";g("estimate").textContent=i?m(i):"—",S.querySelector("button[type=submit]").disabled=!i,S.querySelector(".form-error").hidden=!d,S.querySelector(".form-error").textContent=d};a.oninput=c,S.querySelector("[data-do=max]").onclick=()=>{a.value=Math.min(1e9,n.balance),c()},c()}async function fn(e){if(e==="retry")return Te();let{state:t,actor:n}=q,{address:r}=n,{coin:s,config:a}=t,c=oe(t,r,B());switch(e){case"close":le||await N(S);break;case"price":wt(t,_,ke);break;case"leave-manager":Dt();break;case"manager-connect":Qe(!0),he();break;case"sign-in":if(!O())return he();Fe=!0,he(!0);break;case"refresh-wallet":await Te(),te("已刷新钱包状态");break;case"copy-manager":try{await navigator.clipboard.writeText(X.actor.address),te("已复制项目方地址")}catch{Rt(X.actor.address)}break;case"connect":case"disconnect":Qe(e==="connect"),await N(S),je(),te(O()?"已连接演示钱包":"已断开连接");break;case"link":case"copy":{let i=new URL(G({role:"user"}));ie&&i.searchParams.set("ref",r);let l=e==="link"?i.href:r;try{await navigator.clipboard.writeText(l),e==="link"?g("copy-info").textContent=ie?"已复制邀请链接":"已复制活动链接。公开演示可通过「模拟邀请」体验奖励。":te("已复制地址")}catch{_("复制内容",`<div class="input-box"><input readonly id="copy-text" value="${be(l)}"></div>`),g("copy-text").select()}break}case"export":cn();break;case"trade":case"invite":case"custom":pn(e);break;case"buy":{let i=a.price===0?"免费入园":Z(t,r)?"再次购买":"购买门票",l=ke([["入园门票",m(a.price)+" "+s],["有效期",a.days===null?"不限":a.days+" 天"],["重复购买",a.repeat?"是":"否"],["钱包余额",m(c.wallet)+" "+s]]);_(i,l+`<p class="help">${a.price?"门票为一次性消耗，到期不退还购票费用。":"本次入园免费。"}本次使用演示钱包。</p>`,a.price?"确认购买":"确认入园",async()=>(await we({type:"buy"}),"已入园，点击奖励任务即可体验"));break}case"claim":{let i=Se(t,r);_("领取奖励",ke([["待领取",m(i)+" mini"+s],["领取后余额",m(c.balance+i)+" mini"+s]]),"确认领取",async()=>(await we({type:"claim"}),"已领取 "+m(i)+" mini"+s));break}case"sell":mn();break;case"about":_("演示说明",`<p>本活动使用模拟资产。选择门票版或无门票版，连接演示钱包后，点击任意任务可模拟交易或邀请。达标后领取 mini 币，再兑换为 ${s}。</p>
+        <p>每个币种和版本独立记录。项目方可配置任务与门票，技术后台可管理授权、清算和活动状态。</p>
+        <p class="help">${ie?"本机服务保存演示记录。可在同一台电脑的不同浏览器中测试好友邀请。":"公开版仅在当前浏览器内保存数据。模拟邀请可体验好友交易达标后的奖励。"}</p>
+        <p>活动时间（北京时间） ${j(B())}</p>`);break;case"tomorrow":case"expire":case"reset":{let i={tomorrow:["模拟次日","当前活动的时间将向前推进一天，日交易量归零。"],expire:["模拟门票到期","当前活动的时间将推进到本张门票到期时。已获得的奖励仍可领取。"],reset:["重置本期演示","将清除当前币种和版本下的所有演示记录，恢复默认配置。"]},[l,d]=i[e];_(l,"<p>"+d+"</p>","确认",async()=>(await we({type:e}),"已更新活动状态"));break}}}function ct(e){document.querySelectorAll("details.dropdown[open]").forEach(t=>{t!==e&&(t.open=!1)})}document.addEventListener("click",e=>{let t=e.target,n=t.closest("[data-route]"),r=t.closest("[data-do]");if(ct(r?null:t.closest(".dropdown")),n&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){if(e.preventDefault(),le)return;ct(),Ut(n.href);return}Be&&t.closest('a[href^="#"]')&&(e.preventDefault(),g(t.closest("a").hash.slice(1))?.scrollIntoView()),r&&fn(r.dataset.do).catch(c=>te(c.message,"error"));let s=t.closest("button[data-task]");s&&L.role==="user"&&un(s.dataset.task);let a=t.closest("[data-record]");a&&L.role==="user"&&(fe=a.dataset.record,g("records").innerHTML=pt(),g("records").querySelector("[aria-pressed=true]").focus({preventScroll:!0}))});document.addEventListener("keydown",e=>{e.key==="Escape"&&document.querySelector("details.dropdown[open]")&&(e.preventDefault(),ct())});window.addEventListener("popstate",async()=>{S.open&&await N(S),JSON.stringify(dt())!==JSON.stringify(L)&&Te()});async function mt(){if(!q||document.hidden||L.page)return;let e=L.role!=="user",t=()=>le||S.open||document.querySelector(".mc-dialog[open]")||e&&(A.dataset.sheet!=="open"||A.classList.contains("login")||A.querySelector("details[open], .mc-editor [data-op=undo]:not([hidden]), input:focus, input[type=search]:not(:placeholder-shown), .mc-auth input:not(:placeholder-shown)"));if(t())return;let n=J;try{let r=await Le(L);if(J!==n||t())return;if(e){r.revision!==X.revision&&(X=r,he());return}let s=B(),a=j(q.now).slice(0,10)!==j(r.now).slice(0,10),c=Z(q.state,q.actor.address)?.expires;(r.revision!==q.revision||a||c&&q.now<c&&s>=c)&&(ut(r),je())}catch{}}window.addEventListener("focus",mt);window.addEventListener("storage",async e=>{if((e.key==="mini-coin:v1:wallet"||e.key===null)&&q){if(L.role==="admin")return;let t=J;if(L.role==="manager"&&(Fe=!1),await Promise.all([N(S),N(document.querySelector(".mc-dialog[open]"))]),t!==J)return;L.role==="user"?je():X&&A.open&&he(),O()||te("演示钱包已断开")}else mt()});setInterval(mt,1e4);Te();})();
+</script></body>
+</html>
