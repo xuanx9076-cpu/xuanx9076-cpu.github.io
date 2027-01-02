@@ -1,8 +1,8 @@
 1:"$Sreact.fragment"
 2:I[57121,[],""]
-3:I[72653,["6450","static/chunks/6450-e41e861256ec38e2.js","8500","static/chunks/8500-287dd3e5d372ba6f.js","2613","static/chunks/2613-b9dd49e7dd07a31b.js","9910","static/chunks/9910-02ba48469d2d9190.js","4381","static/chunks/4381-29fa1410fdc3d32d.js","4257","static/chunks/4257-a265455ce9d87c74.js","1075","static/chunks/1075-51b29fc09a7b809a.js","8557","static/chunks/app/activities/template-d9139b5c79f6899f.js"],"ActivityNavigation"]
+3:I[72653,["6450","static/chunks/6450-e41e861256ec38e2.js","8500","static/chunks/8500-287dd3e5d372ba6f.js","2613","static/chunks/2613-b9dd49e7dd07a31b.js","9910","static/chunks/9910-02ba48469d2d9190.js","4381","static/chunks/4381-379eddeaadc23489.js","4257","static/chunks/4257-fd00b4e9742dca39.js","1075","static/chunks/1075-51b29fc09a7b809a.js","8557","static/chunks/app/activities/template-d9139b5c79f6899f.js"],"ActivityNavigation"]
 4:I[74581,[],""]
-:HL["/_next/static/css/479274364c359246.css","style"]
+:HL["/_next/static/css/02a606334bb162d3.css","style"]
 :HL["/_next/static/css/92dc48fe0f2fea04.css","style"]
 5:[]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/479274364c359246.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/92dc48fe0f2fea04.css","precedence":"next"}]],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{"children":["$","$L4",null,{}]}],"templateStyles":[],"templateScripts":[]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W5","buildId":"x0IsUWrQLqCRMRUr3zykU"}
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/02a606334bb162d3.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/92dc48fe0f2fea04.css","precedence":"next"}]],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{"children":["$","$L4",null,{}]}],"templateStyles":[],"templateScripts":[]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W5","buildId":"z0br8EfpsRIbMKP1HXy9o"}
