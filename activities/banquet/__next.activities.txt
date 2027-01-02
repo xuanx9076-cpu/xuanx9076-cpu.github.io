@@ -1,9 +1,8 @@
 1:"$Sreact.fragment"
 2:I[57121,[],""]
-3:I[72653,["6450","static/chunks/6450-e41e861256ec38e2.js","8500","static/chunks/8500-287dd3e5d372ba6f.js","2613","static/chunks/2613-b9dd49e7dd07a31b.js","2539","static/chunks/2539-2a3a7a62d3a97614.js","4381","static/chunks/4381-b77b878d8f3b647c.js","4257","static/chunks/4257-6a05cd267377897a.js","1075","static/chunks/1075-51f269052731935c.js","8557","static/chunks/app/activities/template-9289af640076dccd.js"],"ActivityNavigation"]
+3:I[72653,["6450","static/chunks/6450-e41e861256ec38e2.js","8500","static/chunks/8500-287dd3e5d372ba6f.js","2613","static/chunks/2613-b9dd49e7dd07a31b.js","9910","static/chunks/9910-02ba48469d2d9190.js","4381","static/chunks/4381-29fa1410fdc3d32d.js","4257","static/chunks/4257-a265455ce9d87c74.js","1075","static/chunks/1075-51b29fc09a7b809a.js","8557","static/chunks/app/activities/template-d9139b5c79f6899f.js"],"ActivityNavigation"]
 4:I[74581,[],""]
-:HL["/_next/static/css/e1c15917979ce78f.css","style"]
-:HL["/_next/static/css/3b33c76df021a8bf.css","style"]
-:HL["/_next/static/css/c3628a890f42431a.css","style"]
+:HL["/_next/static/css/479274364c359246.css","style"]
+:HL["/_next/static/css/92dc48fe0f2fea04.css","style"]
 5:[]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/e1c15917979ce78f.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/3b33c76df021a8bf.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/c3628a890f42431a.css","precedence":"next"}]],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{"children":["$","$L4",null,{}]}],"templateStyles":[],"templateScripts":[]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W5","buildId":"0CeO_1mBBKiWj7ppXVC7T"}
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/479274364c359246.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/92dc48fe0f2fea04.css","precedence":"next"}]],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{"children":["$","$L4",null,{}]}],"templateStyles":[],"templateScripts":[]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W5","buildId":"x0IsUWrQLqCRMRUr3zykU"}
